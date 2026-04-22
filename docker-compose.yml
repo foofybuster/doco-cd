@@ -6,6 +6,14 @@
 #      interval: 180  # Optional: specify the interval in seconds to poll the repository, defaults to 180 seconds (3 minutes)
 #      target: ""  # Optional: use to target a specific deployment config file, e.g., "test" -> .doco-cd.test.yaml
 
+## Uncomment the cron configuration section here and in the service `environment:` section if you want to enable chron scheduling of a repository.
+#x-cron-config: &cron-config
+#  CRON_CONFIG: |
+#    - url: https://github.com/kimdre/doco-cd.git  # This is the repository to poll
+#      reference: main  # Optional: specify the branch or tag to poll, defaults to 'main'
+#      schedule: "30 4 * * *"  # Required: specify the cron schedule expression (e.g. 4:30 AM every day)
+#      target: ""  # Optional: use to target a specific deployment config file, e.g., "test" -> .doco-cd.test.yaml
+
 services:
   app:
     container_name: doco-cd
@@ -22,6 +30,7 @@ services:
       GIT_ACCESS_TOKEN: xxx
       # WEBHOOK_SECRET: xxx  # Uncomment this line and the webhook port above and set a secure secret if you want to use webhooks.
       # <<: *poll-config  # Uncomment this line to use the poll configuration from above (the `x-poll-config` section).
+      # <<: *cron-config  # Uncomment this line to use the cron configuration from above (the `x-cron-config` section).
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       # The data volume (left side) can also be replaced with a bind mount to a local directory, for example:

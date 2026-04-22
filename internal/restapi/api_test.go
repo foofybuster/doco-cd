@@ -15,6 +15,7 @@ func TestValidateApiKey(t *testing.T) {
 		t.Fatalf("Failed to get app config: %v", err)
 	}
 
+	appConfig.ApiSecret = "test_api_key"
 	testCases := []struct {
 		name       string
 		apiKey     string

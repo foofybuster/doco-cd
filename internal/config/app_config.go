@@ -22,17 +22,20 @@ type AppConfig struct {
 	HttpPort                    uint16                 `env:"HTTP_PORT,notEmpty" envDefault:"80" validate:"min=1,max=65535"` // HttpPort is the port the HTTP server will listen on
 	HttpProxyString             string                 `env:"HTTP_PROXY"`                                                    // HttpProxyString is the HTTP proxy URL as a string
 	HttpProxy                   transport.ProxyOptions // HttpProxy is the HTTP proxy configuration parsed from the HttpProxyString
-	ApiSecret                   string                 `env:"API_SECRET"`                                                          // #nosec G117 -- ApiSecret is the secret token used to authenticate with the API
-	ApiSecretFile               string                 `env:"API_SECRET_FILE,file"`                                                // ApiSecretFile is the file containing the ApiSecret
-	WebhookSecret               string                 `env:"WEBHOOK_SECRET"`                                                      // WebhookSecret is the secret token used to authenticate the webhook
-	WebhookSecretFile           string                 `env:"WEBHOOK_SECRET_FILE,file"`                                            // WebhookSecretFile is the file containing the WebhookSecret
-	GitAccessToken              string                 `env:"GIT_ACCESS_TOKEN"`                                                    // GitAccessToken is the access token used to authenticate with the Git server (e.g. GitHub) for private repositories
-	GitAccessTokenFile          string                 `env:"GIT_ACCESS_TOKEN_FILE,file"`                                          // GitAccessTokenFile is the file containing the GitAccessToken
-	GitCloneSubmodules          bool                   `env:"GIT_CLONE_SUBMODULES,notEmpty" envDefault:"true"`                     // GitCloneSubmodules controls whether git submodules are cloned
-	SSHPrivateKey               string                 `env:"SSH_PRIVATE_KEY"`                                                     // SSHPrivateKey is the SSH private key used for SSH authentication with Git repositories
-	SSHPrivateKeyFile           string                 `env:"SSH_PRIVATE_KEY_FILE,file"`                                           // SSHPrivateKeyFile is the file containing the SSHPrivateKey
-	SSHPrivateKeyPassphrase     string                 `env:"SSH_PRIVATE_KEY_PASSPHRASE"`                                          // SSHPrivateKeyPassphrase is the passphrase for the SSH private key, if applicable
-	SSHPrivateKeyPassphraseFile string                 `env:"SSH_PRIVATE_KEY_PASSPHRASE_FILE,file"`                                // SSHPrivateKeyPassphraseFile is the file containing the SSHPrivateKeyPassphrase
+	ApiSecret                   string                 `env:"API_SECRET"`                                      // #nosec G117 -- ApiSecret is the secret token used to authenticate with the API
+	ApiSecretFile               string                 `env:"API_SECRET_FILE,file"`                            // ApiSecretFile is the file containing the ApiSecret
+	WebhookSecret               string                 `env:"WEBHOOK_SECRET"`                                  // WebhookSecret is the secret token used to authenticate the webhook
+	WebhookSecretFile           string                 `env:"WEBHOOK_SECRET_FILE,file"`                        // WebhookSecretFile is the file containing the WebhookSecret
+	GitAccessToken              string                 `env:"GIT_ACCESS_TOKEN"`                                // GitAccessToken is the access token used to authenticate with the Git server (e.g. GitHub) for private repositories
+	GitAccessTokenFile          string                 `env:"GIT_ACCESS_TOKEN_FILE,file"`                      // GitAccessTokenFile is the file containing the GitAccessToken
+	GitCloneSubmodules          bool                   `env:"GIT_CLONE_SUBMODULES,notEmpty" envDefault:"true"` // GitCloneSubmodules controls whether git submodules are cloned
+	SSHPrivateKey               string                 `env:"SSH_PRIVATE_KEY"`                                 // SSHPrivateKey is the SSH private key used for SSH authentication with Git repositories
+	SSHPrivateKeyFile           string                 `env:"SSH_PRIVATE_KEY_FILE,file"`                       // SSHPrivateKeyFile is the file containing the SSHPrivateKey
+	SSHPrivateKeyPassphrase     string                 `env:"SSH_PRIVATE_KEY_PASSPHRASE"`                      // SSHPrivateKeyPassphrase is the passphrase for the SSH private key, if applicable
+	SSHPrivateKeyPassphraseFile string                 `env:"SSH_PRIVATE_KEY_PASSPHRASE_FILE,file"`            // SSHPrivateKeyPassphraseFile is the file containing the SSHPrivateKeyPassphrase
+	CronConfigYAML              string                 `env:"CRON_CONFIG"`
+	CronConfigFile              string                 `env:"CRON_CONFIG_FILE,file"`
+	CronConfig                  []CronConfig           `yaml:"-"`
 	AuthType                    string                 `env:"AUTH_TYPE,notEmpty" envDefault:"oauth2"`                              // AuthType is the type of authentication to use when cloning repositories
 	SkipTLSVerification         bool                   `env:"SKIP_TLS_VERIFICATION,notEmpty" envDefault:"false"`                   // SkipTLSVerification skips the TLS verification when cloning repositories.
 	DockerQuietDeploy           bool                   `env:"DOCKER_QUIET_DEPLOY,notEmpty" envDefault:"true"`                      // DockerQuietDeploy suppresses the status output of dockerCli in deployments (e.g. pull, create, start)
@@ -69,6 +72,16 @@ func GetAppConfig() (*AppConfig, error) {
 	err := ParseConfigFromEnv(&cfg, &mappings)
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrParseConfigFailed, err)
+	}
+
+	if err = cfg.ParseCronConfig(); err != nil {
+		return nil, fmt.Errorf("failed to parse cron config: %w", err)
+	}
+
+	for _, cronConfig := range cfg.CronConfig {
+		if err = cronConfig.Validate(); err != nil {
+			return nil, fmt.Errorf("%w: %w", ErrInvalidCronConfig, err)
+		}
 	}
 
 	err = cfg.ParsePollConfig()
@@ -130,6 +143,25 @@ func (cfg *AppConfig) ParsePollConfig() error {
 	}
 
 	cfg.PollConfig = []PollConfig{} // Default to an empty slice if no config is provided
+
+	return nil
+}
+
+// ParseCronConfig parses the CronConfig from either the CronConfigYAML string or the CronConfigFile.
+func (cfg *AppConfig) ParseCronConfig() error {
+	if cfg.CronConfigYAML != "" && cfg.CronConfigFile != "" {
+		return ErrBothCronConfigSet
+	}
+
+	if cfg.CronConfigYAML != "" {
+		return yaml.Unmarshal([]byte(cfg.CronConfigYAML), &cfg.CronConfig)
+	}
+
+	if cfg.CronConfigFile != "" {
+		return yaml.Unmarshal([]byte(cfg.CronConfigFile), &cfg.CronConfig)
+	}
+
+	cfg.CronConfig = []CronConfig{}
 
 	return nil
 }

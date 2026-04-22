@@ -311,6 +311,17 @@ func main() {
 
 	var wg sync.WaitGroup
 
+	if len(c.CronConfig) > 0 {
+		log.Info("cron configuration found, scheduling cron jobs")
+		for _, cronConfig := range c.CronConfig {
+			err = StartCron(&h, cronConfig, &wg)
+			if err != nil {
+				log.Critical("failed to scheduling cron jobs", logger.ErrAttr(err))
+				return
+			}
+		}
+	}
+
 	if len(c.PollConfig) > 0 {
 		log.Info(
 			"poll configuration found, scheduling polling jobs",

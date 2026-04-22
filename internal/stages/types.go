@@ -46,6 +46,7 @@ type JobTrigger string
 const (
 	JobTriggerWebhook JobTrigger = "webhook"
 	JobTriggerPoll    JobTrigger = "poll"
+	JobTriggerCron    JobTrigger = "cron"
 )
 
 type MetaData struct {
