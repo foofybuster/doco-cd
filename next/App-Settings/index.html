@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../images/doco-cd_containers.svg">
-      <meta name="generator" content="zensical-0.0.34">
+      <meta name="generator" content="zensical-0.0.44">
     
     
   
@@ -40,7 +40,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.53a7feaf.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.fba56155.min.css">
       
         
           
@@ -68,7 +68,7 @@
     
       <link rel="stylesheet" href="../stylesheets/navigation.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,a=__md_scope)=>JSON.parse(t.getItem(a.pathname+"."+e)),__md_set=(e,t,a=localStorage,_=__md_scope)=>{try{a.setItem(_.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
   
@@ -147,10 +147,31 @@
           <aside class="md-banner md-banner--warning">
             <div class="md-banner__inner md-grid md-typeset">
               
-  You're not viewing the latest version.
-  <a href="../../latest/App-Settings/">
-    <strong>Click here to go to latest.</strong>
-  </a>
+  <span data-next-version-message hidden>
+    You're viewing the <strong>unreleased</strong> (next) version of this documentation. Content may be incomplete or subject to change.
+    <a href="../../latest/App-Settings/">
+      <strong>Click here to go to the latest stable version.</strong>
+    </a>
+  </span>
+  <span data-non-next-version-message>
+    You're not viewing the latest version.
+    <a href="../../latest/App-Settings/">
+      <strong>Click here to go to latest.</strong>
+    </a>
+  </span>
+  <script>
+    (function () {
+      var path = window.location.pathname || "";
+      var isNextVersion = /(^|\/)next(\/|$)/.test(path);
+      var nextMessage = document.querySelector("[data-next-version-message]");
+      var nonNextMessage = document.querySelector("[data-non-next-version-message]");
+      if (!nextMessage || !nonNextMessage) {
+        return;
+      }
+      nextMessage.hidden = !isNextVersion;
+      nonNextMessage.hidden = isNextVersion;
+    })();
+  </script>
 
             </div>
             <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL(".."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
@@ -288,6 +309,19 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../Getting-Started/" class="md-tabs__link">
@@ -309,6 +343,21 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="././" class="md-tabs__link">
@@ -328,9 +377,32 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
-        <a href="../Advanced/Swarm-Mode/" class="md-tabs__link">
+        <a href="../Advanced/Encryption/" class="md-tabs__link">
           
   
   Advanced
@@ -346,6 +418,25 @@
   
   
   
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
     
     
       <li class="md-tabs__item">
@@ -456,8 +547,7 @@
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -507,8 +597,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -523,8 +612,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Getting Started
-  
+  Getting Started
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -543,8 +631,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -571,8 +658,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Access Token
-  
+  Setup Access Token
 
     
   </span>
@@ -599,8 +685,7 @@
   <span class="md-ellipsis">
     
   
-    Setup SSH Key
-  
+  Setup SSH Key
 
     
   </span>
@@ -627,8 +712,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Webhook
-  
+  Setup Webhook
 
     
   </span>
@@ -658,6 +742,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -689,8 +777,7 @@
   <span class="md-ellipsis">
     
   
-    Configuration
-  
+  Configuration
 
     
   </span>
@@ -705,8 +792,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Configuration
-  
+  Configuration
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -734,8 +820,7 @@
   <span class="md-ellipsis">
     
   
-    App Settings
-  
+  App Settings
 
     
   </span>
@@ -752,8 +837,7 @@
   <span class="md-ellipsis">
     
   
-    App Settings
-  
+  App Settings
 
     
   </span>
@@ -779,22 +863,11 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#available-settings" class="md-nav__link">
+  <a href="#general-settings" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Available Settings
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#docker-specific-settings" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Docker-specific Settings
-      
+      <span class="md-typeset">
+        General Settings
+      </span>
     </span>
   </a>
   
@@ -803,9 +876,9 @@
         <li class="md-nav__item">
   <a href="#notification-settings" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Notification Settings
-      
+      </span>
     </span>
   </a>
   
@@ -814,20 +887,9 @@
         <li class="md-nav__item">
   <a href="#encrypting-sensitive-data" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Encrypting sensitive data
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#healthcheck" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Healthcheck
-      
+      </span>
     </span>
   </a>
   
@@ -836,9 +898,9 @@
         <li class="md-nav__item">
   <a href="#specifying-the-settings" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Specifying the settings
-      
+      </span>
     </span>
   </a>
   
@@ -848,9 +910,9 @@
           <li class="md-nav__item">
   <a href="#with-env_file" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        With env_file
-      
+      <span class="md-typeset">
+        With <code>env_file</code>
+      </span>
     </span>
   </a>
   
@@ -859,9 +921,9 @@
           <li class="md-nav__item">
   <a href="#with-environment" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        With environment
-      
+      <span class="md-typeset">
+        With <code>environment</code>
+      </span>
     </span>
   </a>
   
@@ -875,9 +937,9 @@
         <li class="md-nav__item">
   <a href="#usage-with-docker-secrets" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Usage with Docker Secrets
-      
+      </span>
     </span>
   </a>
   
@@ -887,9 +949,9 @@
           <li class="md-nav__item">
   <a href="#create-docker-secrets" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Create Docker Secrets
-      
+      </span>
     </span>
   </a>
   
@@ -898,9 +960,9 @@
           <li class="md-nav__item">
   <a href="#reference-docker-secrets-in-docker-composeyml" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Reference Docker Secrets in docker-compose.yml
-      
+      <span class="md-typeset">
+        Reference Docker Secrets in <code>docker-compose.yml</code>
+      </span>
     </span>
   </a>
   
@@ -909,9 +971,9 @@
           <li class="md-nav__item">
   <a href="#deploy-in-docker-swarm-mode" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Deploy in Docker Swarm mode
-      
+      </span>
     </span>
   </a>
   
@@ -920,9 +982,9 @@
           <li class="md-nav__item">
   <a href="#check-the-logs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Check the logs
-      
+      </span>
     </span>
   </a>
   
@@ -931,9 +993,9 @@
           <li class="md-nav__item">
   <a href="#check-the-status-of-the-service" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Check the status of the service
-      
+      </span>
     </span>
   </a>
   
@@ -947,9 +1009,9 @@
         <li class="md-nav__item">
   <a href="#pulling-images-from-a-private-registry" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Pulling images from a private registry
-      
+      </span>
     </span>
   </a>
   
@@ -978,8 +1040,61 @@
   <span class="md-ellipsis">
     
   
-    Deploy Settings
+  Deploy Settings
+
+    
+  </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Docker-Settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker Settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Git-Settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Git Settings
 
     
   </span>
@@ -1006,8 +1121,7 @@
   <span class="md-ellipsis">
     
   
-    Poll Settings
-  
+  Poll Settings
 
     
   </span>
@@ -1035,6 +1149,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -1071,8 +1189,7 @@
   <span class="md-ellipsis">
     
   
-    Advanced
-  
+  Advanced
 
     
   </span>
@@ -1087,67 +1204,10 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Advanced
-  
+  Advanced
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Advanced/Swarm-Mode/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Swarm Mode
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Advanced/Private-Container-Registries/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Private Container Registries
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -1163,8 +1223,7 @@
   <span class="md-ellipsis">
     
   
-    Encryption
-  
+  Encryption
 
     
   </span>
@@ -1188,6 +1247,8 @@
       
         
           
+        
+      
         
       
         
@@ -1215,7 +1276,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1226,8 +1287,7 @@
   <span class="md-ellipsis">
     
   
-    External Secrets
-  
+  External Secrets
 
     
   </span>
@@ -1237,19 +1297,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    External Secrets
-  
+  External Secrets
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -1270,8 +1329,7 @@
   <span class="md-ellipsis">
     
   
-    AWS Secrets Manager
-  
+  AWS Secrets Manager
 
     
   </span>
@@ -1298,8 +1356,7 @@
   <span class="md-ellipsis">
     
   
-    Bitwarden Secrets Manager
-  
+  Bitwarden Secrets Manager
 
     
   </span>
@@ -1326,8 +1383,7 @@
   <span class="md-ellipsis">
     
   
-    Bitwarden Vault / Vaultwarden
-  
+  Bitwarden Vault / Vaultwarden
 
     
   </span>
@@ -1354,8 +1410,34 @@
   <span class="md-ellipsis">
     
   
-    1Password
+  1Password
+
+    
+  </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../External-Secrets/1Password-Connect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1Password Connect
 
     
   </span>
@@ -1382,8 +1464,7 @@
   <span class="md-ellipsis">
     
   
-    Infisical
-  
+  Infisical
 
     
   </span>
@@ -1410,8 +1491,7 @@
   <span class="md-ellipsis">
     
   
-    OpenBao
-  
+  OpenBao
 
     
   </span>
@@ -1438,8 +1518,7 @@
   <span class="md-ellipsis">
     
   
-    Webhook
-  
+  Webhook
 
     
   </span>
@@ -1467,15 +1546,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../Advanced/Notifications/" class="md-nav__link">
+      <a href="../Advanced/Job-Scheduling/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Notifications
-  
+  Job Scheduling / Cron Jobs
 
     
   </span>
@@ -1495,6 +1573,207 @@
   
   
     <li class="md-nav__item">
+      <a href="../Advanced/Notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notifications
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OCI Artifacts
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  OCI Artifacts
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Advanced/OCI/Artifact-Usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Artifact Usage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Advanced/OCI/Polling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polling
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Advanced/OCI/Trust-Policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trust Policy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Advanced/OCI/Webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Webhooks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../Advanced/Pre-Post-Deployment-Scripts/" class="md-nav__link">
         
   
@@ -1502,8 +1781,61 @@
   <span class="md-ellipsis">
     
   
-    Pre- / Post-Deployment Scripts
+  Pre- / Post-Deployment Scripts
+
+    
+  </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Advanced/Private-Container-Registries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Private Container Registries
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Advanced/Swarm-Mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Swarm Mode
 
     
   </span>
@@ -1530,8 +1862,7 @@
   <span class="md-ellipsis">
     
   
-    Tips & Tricks
-  
+  Tips & Tricks
 
     
   </span>
@@ -1595,8 +1926,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
-  
+  Reference
 
     
   </span>
@@ -1611,8 +1941,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
-  
+  Reference
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -1631,8 +1960,7 @@
   <span class="md-ellipsis">
     
   
-    Core Concepts
-  
+  Core Concepts
 
     
   </span>
@@ -1653,6 +1981,8 @@
   
     
     
+      
+        
       
         
       
@@ -1681,8 +2011,7 @@
   <span class="md-ellipsis">
     
   
-    Endpoints
-  
+  Endpoints
 
     
   </span>
@@ -1697,11 +2026,37 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Endpoints
-  
+  Endpoints
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Endpoints/Healthcheck/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Healthcheck
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1717,8 +2072,7 @@
   <span class="md-ellipsis">
     
   
-    Prometheus Metrics / Monitoring
-  
+  Prometheus Metrics / Monitoring
 
     
   </span>
@@ -1745,8 +2099,7 @@
   <span class="md-ellipsis">
     
   
-    REST API
-  
+  REST API
 
     
   </span>
@@ -1773,8 +2126,7 @@
   <span class="md-ellipsis">
     
   
-    Webhook Listener
-  
+  Webhook Listener
 
     
   </span>
@@ -1809,8 +2161,7 @@
   <span class="md-ellipsis">
     
   
-    Known Limitations
-  
+  Known Limitations
 
     
   </span>
@@ -1837,8 +2188,7 @@
   <span class="md-ellipsis">
     
   
-    Contributing
-  
+  Contributing
 
     
   </span>
@@ -1865,8 +2215,7 @@
   <span class="md-ellipsis">
     
   
-    Documentation
-  
+  Documentation
 
     
   </span>
@@ -1893,8 +2242,7 @@
   <span class="md-ellipsis">
     
   
-    Security Policy
-  
+  Security Policy
 
     
   </span>
@@ -1921,8 +2269,7 @@
   <span class="md-ellipsis">
     
   
-    License
-  
+  License
 
     
   </span>
@@ -1956,8 +2303,7 @@
   <span class="md-ellipsis">
     
   
-    Releases
-  
+  Releases
 
     
   </span>
@@ -1983,8 +2329,7 @@
   <span class="md-ellipsis">
     
   
-    Status
-  
+  Status
 
     
   </span>
@@ -2037,22 +2382,11 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#available-settings" class="md-nav__link">
+  <a href="#general-settings" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Available Settings
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#docker-specific-settings" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Docker-specific Settings
-      
+      <span class="md-typeset">
+        General Settings
+      </span>
     </span>
   </a>
   
@@ -2061,9 +2395,9 @@
         <li class="md-nav__item">
   <a href="#notification-settings" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Notification Settings
-      
+      </span>
     </span>
   </a>
   
@@ -2072,20 +2406,9 @@
         <li class="md-nav__item">
   <a href="#encrypting-sensitive-data" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Encrypting sensitive data
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#healthcheck" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Healthcheck
-      
+      </span>
     </span>
   </a>
   
@@ -2094,9 +2417,9 @@
         <li class="md-nav__item">
   <a href="#specifying-the-settings" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Specifying the settings
-      
+      </span>
     </span>
   </a>
   
@@ -2106,9 +2429,9 @@
           <li class="md-nav__item">
   <a href="#with-env_file" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        With env_file
-      
+      <span class="md-typeset">
+        With <code>env_file</code>
+      </span>
     </span>
   </a>
   
@@ -2117,9 +2440,9 @@
           <li class="md-nav__item">
   <a href="#with-environment" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        With environment
-      
+      <span class="md-typeset">
+        With <code>environment</code>
+      </span>
     </span>
   </a>
   
@@ -2133,9 +2456,9 @@
         <li class="md-nav__item">
   <a href="#usage-with-docker-secrets" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Usage with Docker Secrets
-      
+      </span>
     </span>
   </a>
   
@@ -2145,9 +2468,9 @@
           <li class="md-nav__item">
   <a href="#create-docker-secrets" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Create Docker Secrets
-      
+      </span>
     </span>
   </a>
   
@@ -2156,9 +2479,9 @@
           <li class="md-nav__item">
   <a href="#reference-docker-secrets-in-docker-composeyml" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Reference Docker Secrets in docker-compose.yml
-      
+      <span class="md-typeset">
+        Reference Docker Secrets in <code>docker-compose.yml</code>
+      </span>
     </span>
   </a>
   
@@ -2167,9 +2490,9 @@
           <li class="md-nav__item">
   <a href="#deploy-in-docker-swarm-mode" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Deploy in Docker Swarm mode
-      
+      </span>
     </span>
   </a>
   
@@ -2178,9 +2501,9 @@
           <li class="md-nav__item">
   <a href="#check-the-logs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Check the logs
-      
+      </span>
     </span>
   </a>
   
@@ -2189,9 +2512,9 @@
           <li class="md-nav__item">
   <a href="#check-the-status-of-the-service" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Check the status of the service
-      
+      </span>
     </span>
   </a>
   
@@ -2205,9 +2528,9 @@
         <li class="md-nav__item">
   <a href="#pulling-images-from-a-private-registry" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Pulling images from a private registry
-      
+      </span>
     </span>
   </a>
   
@@ -2240,6 +2563,7 @@
     <li class="md-path__item">
       <a href="./.." class="md-path__link">
         
+  
   <span class="md-ellipsis">
     Home
   </span>
@@ -2255,9 +2579,25 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
       <li class="md-path__item">
         <a href="././" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     Configuration
   </span>
@@ -2293,7 +2633,7 @@
 
 
 <h1 id="application-settings">Application Settings<a class="headerlink" href="#application-settings" title="Permanent link">&para;</a></h1>
-<h2 id="available-settings">Available Settings<a class="headerlink" href="#available-settings" title="Permanent link">&para;</a></h2>
+<h2 id="general-settings">General Settings<a class="headerlink" href="#general-settings" title="Permanent link">&para;</a></h2>
 <p>The application can be configured using the following environment variables:</p>
 <!-- Sort table with https://sortfilterreordermarkdowntables.com/ -->
 <table>
@@ -2302,7 +2642,7 @@
 <th>Key</th>
 <th>Type</th>
 <th>Description</th>
-<th>Default value</th>
+<th>Default</th>
 </tr>
 </thead>
 <tbody>
@@ -2310,19 +2650,13 @@
 <td><code>API_SECRET</code></td>
 <td>string</td>
 <td>Secret that is used to authenticate requests to the REST API (see <a data-preview="" href="../Endpoints/REST-API/">REST API</a>)</td>
-<td><code></code> (Rest API is disabled when not specified)</td>
+<td>Rest API is disabled when not specified</td>
 </tr>
 <tr>
 <td><code>API_SECRET_FILE</code></td>
 <td>string</td>
 <td>Path to the file containing the API secret (Mutually exclusive with <code>API_SECRET</code>).</td>
-<td><code></code></td>
-</tr>
-<tr>
-<td><code>AUTH_TYPE</code></td>
-<td>string</td>
-<td>AuthType is the type of authentication to use when cloning repositories via <strong>http</strong></td>
-<td><code>oauth2</code></td>
+<td></td>
 </tr>
 <tr>
 <td><code>DEPLOY_CONFIG_BASE_DIR</code></td>
@@ -2331,34 +2665,16 @@
 <td><code>/</code></td>
 </tr>
 <tr>
-<td><code>GIT_ACCESS_TOKEN</code></td>
-<td>string</td>
-<td>Access token for cloning repositories (required for private repositories) via <strong>HTTP</strong>, see <a data-preview="" href="../Setup-Access-Token/">Access Token Setup</a></td>
-<td><code></code> (Optional for public repositories but recommended)</td>
-</tr>
-<tr>
-<td><code>GIT_ACCESS_TOKEN_FILE</code></td>
-<td>string</td>
-<td>Path to the file containing the Git Access Token (Mutually exclusive with <code>GIT_ACCESS_TOKEN</code>).</td>
-<td><code></code></td>
-</tr>
-<tr>
-<td><code>GIT_CLONE_SUBMODULES</code></td>
-<td>boolean</td>
-<td>Whether Git submodules are cloned too</td>
-<td><code>true</code></td>
-</tr>
-<tr>
 <td><code>HTTP_PORT</code></td>
 <td>number</td>
-<td>Port on which the application will listen for incoming webhooks, API requests and <a data-preview="" href="#healthcheck">healthchecks</a></td>
+<td>Port on which the application will listen for incoming webhooks, API requests and <a data-preview="" href="../Endpoints/Healthcheck/">healthchecks</a></td>
 <td><code>80</code></td>
 </tr>
 <tr>
 <td><code>HTTP_PROXY</code></td>
 <td>string</td>
 <td>HTTP proxy to use for outgoing requests (e.g. <code>http://username:password@proxy.com:8080</code>)</td>
-<td><code></code> (Ignored when not specified)</td>
+<td>Ignored when not specified</td>
 </tr>
 <tr>
 <td><code>LOG_LEVEL</code></td>
@@ -2400,162 +2716,64 @@
 <td><code>POLL_CONFIG</code></td>
 <td>list</td>
 <td>A list/array of poll configurations provided in YAML format (see <a data-preview="" href="../Poll-Settings/">Poll Settings</a>)</td>
-<td><code></code> (Ignored when not specified)</td>
+<td>Ignored when not specified</td>
 </tr>
 <tr>
 <td><code>POLL_CONFIG_FILE</code></td>
 <td>string</td>
 <td>Path to the file inside the container containing the poll configurations in YAML format (see <a data-preview="" href="../Poll-Settings/">Poll Settings</a>)</td>
-<td><code></code> (Ignored when not specified)</td>
-</tr>
-<tr>
-<td><code>SKIP_TLS_VERIFICATION</code></td>
-<td>boolean</td>
-<td>Skip TLS verification when cloning repositories.</td>
-<td><code>false</code></td>
-</tr>
-<tr>
-<td><code>SSH_PRIVATE_KEY</code></td>
-<td>string</td>
-<td>The private key used for cloning repositories via SSH, see <a data-preview="" href="../Setup-SSH-Key/">SSH Key Setup</a></td>
-<td><code></code></td>
-</tr>
-<tr>
-<td><code>SSH_PRIVATE_KEY_FILE</code></td>
-<td>string</td>
-<td>Path to the file containing the SSH private key</td>
-<td><code></code></td>
-</tr>
-<tr>
-<td><code>SSH_PRIVATE_KEY_PASSPHRASE</code></td>
-<td>string</td>
-<td>Passphrase for the SSH private key (if key was generated with a passphrase)</td>
-<td><code></code></td>
-</tr>
-<tr>
-<td><code>SSH_PRIVATE_KEY_PASSPHRASE_FILE</code></td>
-<td>string</td>
-<td>Path to the file containing the SSH private key passphrase</td>
-<td><code></code></td>
+<td>gnored when not specified</td>
 </tr>
 <tr>
 <td><code>TZ</code></td>
 <td>string</td>
-<td>The timezone used in the container and for timestamps in logs</td>
+<td>The <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">timezone</a> used in the container.</td>
 <td><code>UTC</code></td>
 </tr>
 <tr>
 <td><code>WEBHOOK_SECRET</code></td>
 <td>string</td>
 <td>Secret that is used by webhooks for authentication to the application</td>
-<td><code></code> (Webhook endpoint is disabled when not specified)</td>
+<td>Webhook endpoint is disabled when not specified</td>
 </tr>
 <tr>
 <td><code>WEBHOOK_SECRET_FILE</code></td>
 <td>string</td>
 <td>Path to the file containing the Git access token (Mutually exclusive with <code>WEBHOOK_SECRET</code>).</td>
-<td><code></code></td>
-</tr>
-</tbody>
-</table>
-<h2 id="docker-specific-settings">Docker-specific Settings<a class="headerlink" href="#docker-specific-settings" title="Permanent link">&para;</a></h2>
-<p>Settings to configure the Docker client used by doco-cd to interact with the Docker daemon. 
-By default, the Docker client will use the settings from the host system.</p>
-<div class="admonition note">
-<p class="admonition-title">All of these settings are optional.</p>
-</div>
-<table>
-<thead>
-<tr>
-<th>Key</th>
-<th>Type</th>
-<th>Description</th>
-<th>Default value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>DOCKER_API_VERSION</code></td>
-<td>string</td>
-<td>Overwrites the API version that doco-cd will use to connect to the Docker Daemon (e.g. <code>"1.49"</code>)</td>
 <td></td>
-</tr>
-<tr>
-<td><code>DOCKER_CERT_PATH</code></td>
-<td>string</td>
-<td>The directory from which to load the TLS certificates ("ca.pem", "cert.pem", "key.pem'). The directory has to be accessible from inside the container, e.g. by using a bind mount</td>
-<td></td>
-</tr>
-<tr>
-<td><code>DOCKER_HOST</code></td>
-<td>string</td>
-<td>The url that doco-cd will use to connect to the Docker Daemon (e.g. <code>tcp://192.168.0.10:2375</code>)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>DOCKER_QUIET_DEPLOY</code></td>
-<td>boolean</td>
-<td>Disable the status output of Docker Compose deployments (e.g. pull, create, start, healthy) in the application logs</td>
-<td><code>true</code></td>
-</tr>
-<tr>
-<td><code>DOCKER_TLS_VERIFY</code></td>
-<td>boolean</td>
-<td>Enable or disable TLS verification</td>
-<td></td>
-</tr>
-<tr>
-<td><code>DOCKER_SWARM_FEATURES</code></td>
-<td>boolean</td>
-<td>Enable the use Docker Swarm Mode features if the app has detected that it is running in a Docker Swarm environment</td>
-<td><code>true</code></td>
 </tr>
 </tbody>
 </table>
 <h2 id="notification-settings">Notification Settings<a class="headerlink" href="#notification-settings" title="Permanent link">&para;</a></h2>
-<p>Doco-CD can be configured to send notifications with <a href="https://github.com/caronc/apprise">Apprise</a> to various services when a deployment is started, finished, or failed.</p>
-<p>See the <a data-preview="" href="../Advanced/Notifications/">Notifications</a> wiki page for more information on how to configure notifications.</p>
+<p>Doco-CD can be configured to send <a data-preview="" href="../Advanced/Notifications/">Notifications</a> with <a href="https://github.com/caronc/apprise">Apprise</a> to various services when a deployment is started, finished, failed, or triggered by <a data-preview="" href="../Deploy-Settings/#reconciliation-settings">reconciliation</a>.</p>
+<p>Reconciliation-triggered notifications use a short <code>[R]</code> marker in the title.<br />
+See <a data-preview="" href="../Advanced/Notifications/#reconciliation-notifications">Reconciliation notifications</a> for configuration and format details.</p>
 <h2 id="encrypting-sensitive-data">Encrypting sensitive data<a class="headerlink" href="#encrypting-sensitive-data" title="Permanent link">&para;</a></h2>
 <p>Doco-CD supports the encryption of sensitive data in your doco-cd app config and deployment files with <a href="https://getsops.io/">SOPS</a>.</p>
 <p>See the <a data-preview="" href="../Advanced/Encryption/">Encryption</a> wiki page for more information on how to use SOPS with Doco-CD.</p>
-<h2 id="healthcheck">Healthcheck<a class="headerlink" href="#healthcheck" title="Permanent link">&para;</a></h2>
-<p>The doco-cd image contains a docker health check checks against <code>http://localhost:${HTTP_PORT}/v1/health</code> inside the container.</p>
-<p>You can adjust the health check settings in your <code>docker-compose.yml</code> file like this:</p>
-<div class="language-yaml highlight"><span class="filename">docker-compose.yml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">services</span><span class="p">:</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">app</span><span class="p">:</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">doco-cd</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">      </span><span class="nt">start_period</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15s</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30s</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
-</span></code></pre></div>
-<p>You can see the health status of the container with the following command:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>inspect<span class="w"> </span>--format<span class="o">=</span><span class="s1">&#39;{{json .State.Health}}&#39;</span><span class="w"> </span>doco-cd
-</span></code></pre></div>
 <h2 id="specifying-the-settings">Specifying the settings<a class="headerlink" href="#specifying-the-settings" title="Permanent link">&para;</a></h2>
 <p>You can set the settings directly in the <code>docker-compose.yml</code> file with the <code>environment</code> option
 or in a separate <code>.env</code> file with the <code>env_file</code> option.</p>
 <p>Both options can be used at the same time.</p>
 <h3 id="with-env_file">With <code>env_file</code><a class="headerlink" href="#with-env_file" title="Permanent link">&para;</a></h3>
 <p>Example with <code>env_file</code> option:
-<div class="language-yaml highlight"><span class="filename">docker-compose.yml</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">services</span><span class="p">:</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">app</span><span class="p">:</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">env_file</span><span class="p">:</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.env</span>
+<div class="language-yaml highlight"><span class="filename">docker-compose.yml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">app</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">env_file</span><span class="p">:</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.env</span>
 </span></code></pre></div></p>
 <p>The settings in the <code>.env</code> file should be in the format <code>KEY=VALUE</code> or <code>KEY: VALUE</code> and separated by a newline.</p>
 <p>Example <code>.env</code> file:
-<div class="language-yaml highlight"><span class="filename">.env</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">GIT_ACCESS_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xxx</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">WEBHOOK_SECRET</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xxx</span>
+<div class="language-yaml highlight"><span class="filename">.env</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">GIT_ACCESS_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xxx</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">WEBHOOK_SECRET</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xxx</span>
 </span></code></pre></div></p>
 <h3 id="with-environment">With <code>environment</code><a class="headerlink" href="#with-environment" title="Permanent link">&para;</a></h3>
 <p>Example with <code>environment</code> option:
-<div class="language-yaml highlight"><span class="filename">docker-compose.yml</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">services</span><span class="p">:</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">app</span><span class="p">:</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">      </span><span class="nt">GIT_ACCESS_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xxx</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">      </span><span class="nt">WEBHOOK_SECRET</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xxx</span>
+<div class="language-yaml highlight"><span class="filename">docker-compose.yml</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">app</span><span class="p">:</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">      </span><span class="nt">GIT_ACCESS_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xxx</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">      </span><span class="nt">WEBHOOK_SECRET</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xxx</span>
 </span></code></pre></div></p>
 <h2 id="usage-with-docker-secrets">Usage with Docker Secrets<a class="headerlink" href="#usage-with-docker-secrets" title="Permanent link">&para;</a></h2>
 <p>The application can also be configured to use <a href="https://docs.docker.com/engine/swarm/secrets/">Docker secrets</a> for sensitive information like the Git access token and the webhook secret.</p>
@@ -2567,50 +2785,52 @@ You can still use <a href="https://docs.docker.com/compose/how-tos/use-secrets/"
 <p>To use Docker secrets, you need to create the secrets in Docker and then reference them in the <code>docker-compose.yml</code> file.</p>
 <h3 id="create-docker-secrets">Create Docker Secrets<a class="headerlink" href="#create-docker-secrets" title="Permanent link">&para;</a></h3>
 <p>Create Docker secrets (only with Docker Swarm)</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&lt;your Git token&gt;&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>docker<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>git_access_token<span class="w"> </span>-
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&lt;random secret&gt;&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>docker<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>webhook_secret<span class="w"> </span>-
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&lt;your Git token&gt;&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>docker<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>git_access_token<span class="w"> </span>-
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&lt;random secret&gt;&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>docker<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>webhook_secret<span class="w"> </span>-
 </span></code></pre></div>
 <h3 id="reference-docker-secrets-in-docker-composeyml">Reference Docker Secrets in <code>docker-compose.yml</code><a class="headerlink" href="#reference-docker-secrets-in-docker-composeyml" title="Permanent link">&para;</a></h3>
-<div class="language-yaml highlight"><span class="filename">docker-compose.yml</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">services</span><span class="p">:</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">app</span><span class="p">:</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">doco-cd</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/kimdre/doco-cd:latest</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;80:80&quot;</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">      </span><span class="nt">TZ</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Europe/Berlin</span>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="hll"><span class="w">      </span><span class="c1"># The file name after the /run/secrets/ path is the name of the secret</span>
-</span></span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="hll"><span class="w">      </span><span class="nt">GIT_ACCESS_TOKEN_FILE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/secrets/git_access_token</span>
-</span></span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="hll"><span class="w">      </span><span class="nt">WEBHOOK_SECRET_FILE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/secrets/webhook_secret</span>
-</span></span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="hll"><span class="w">    </span><span class="c1"># The secret names must match with the secrets: section below</span>
-</span></span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="hll"><span class="w">    </span><span class="nt">secrets</span><span class="p">:</span>
-</span></span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="hll"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">git_access_token</span>
-</span></span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="hll"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">webhook_secret</span>
-</span></span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
-</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/run/docker.sock:/var/run/docker.sock</span>
-</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data:/data</span>
-</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>
-</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="nt">volumes</span><span class="p">:</span>
-</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="w">  </span><span class="nt">data</span><span class="p">:</span>
-</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>
-</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="hll"><span class="nt">secrets</span><span class="p">:</span>
-</span></span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="hll"><span class="w">  </span><span class="nt">git_access_token</span><span class="p">:</span>
-</span></span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="hll"><span class="w">    </span><span class="nt">external</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span></span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="hll"><span class="w">  </span><span class="nt">webhook_secret</span><span class="p">:</span>
-</span></span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="hll"><span class="w">    </span><span class="nt">external</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<div class="language-yaml highlight"><span class="filename">docker-compose.yml</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">app</span><span class="p">:</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">doco-cd</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/kimdre/doco-cd:latest</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;80:80&quot;</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">      </span><span class="nt">TZ</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Europe/Berlin</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="hll"><span class="w">      </span><span class="nt">GIT_ACCESS_TOKEN_FILE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/secrets/git_access_token</span><span class="w"> </span><span class="c1"># (1)!</span>
+</span></span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="hll"><span class="w">      </span><span class="nt">WEBHOOK_SECRET_FILE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/secrets/webhook_secret</span>
+</span></span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="hll"><span class="w">    </span><span class="nt">secrets</span><span class="p">:</span><span class="w"> </span><span class="c1"># (2)!</span>
+</span></span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="hll"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">git_access_token</span>
+</span></span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="hll"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">webhook_secret</span>
+</span></span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="hll"><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+</span></span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="hll"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/run/docker.sock:/var/run/docker.sock</span>
+</span></span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data:/data</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">  </span><span class="nt">data</span><span class="p">:</span>
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="nt">secrets</span><span class="p">:</span>
+</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">  </span><span class="nt">git_access_token</span><span class="p">:</span>
+</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="hll"><span class="w">    </span><span class="nt">external</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span></span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="hll"><span class="w">  </span><span class="nt">webhook_secret</span><span class="p">:</span>
+</span></span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="hll"><span class="w">    </span><span class="nt">external</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span></span></code></pre></div>
+<ol>
+<li>The file name after the <code>/run/secrets/</code> path is the name of the secret</li>
+<li>Secret names must match with the <code>secrets:</code> top-level section below</li>
+</ol>
 <h3 id="deploy-in-docker-swarm-mode">Deploy in Docker Swarm mode<a class="headerlink" href="#deploy-in-docker-swarm-mode" title="Permanent link">&para;</a></h3>
 <p>To run the application in Docker Swarm mode, you need to use the <code>docker stack deploy</code> command instead of <code>docker compose up</code>.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>docker<span class="w"> </span>stack<span class="w"> </span>deploy<span class="w"> </span>-c<span class="w"> </span>docker-compose.yml<span class="w"> </span>doco-cd
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>docker<span class="w"> </span>stack<span class="w"> </span>deploy<span class="w"> </span>-c<span class="w"> </span>docker-compose.yml<span class="w"> </span>doco-cd
 </span></code></pre></div>
 <h3 id="check-the-logs">Check the logs<a class="headerlink" href="#check-the-logs" title="Permanent link">&para;</a></h3>
 <p>To check the logs of the application, you can use the following command:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>docker<span class="w"> </span>service<span class="w"> </span>logs<span class="w"> </span>doco-cd_app
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>docker<span class="w"> </span>service<span class="w"> </span>logs<span class="w"> </span>doco-cd_app
 </span></code></pre></div>
 <h3 id="check-the-status-of-the-service">Check the status of the service<a class="headerlink" href="#check-the-status-of-the-service" title="Permanent link">&para;</a></h3>
 <p>To check the status of the service, you can use the following command:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>docker<span class="w"> </span>service<span class="w"> </span>ps<span class="w"> </span>doco-cd_app
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>docker<span class="w"> </span>service<span class="w"> </span>ps<span class="w"> </span>doco-cd_app
 </span></code></pre></div>
 <h2 id="pulling-images-from-a-private-registry">Pulling images from a private registry<a class="headerlink" href="#pulling-images-from-a-private-registry" title="Permanent link">&para;</a></h2>
 <p>If you want to pull images from a private registry, see <a data-preview="" href="../Advanced/Private-Container-Registries/">Private Container Registries</a> in the wiki.</p>
@@ -2754,10 +2974,10 @@ You can still use <a href="https://docs.docker.com/compose/how-tos/use-secrets/"
     
       
       
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.action.edit","content.action.view","content.code.select","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.path","navigation.tabs","navigation.tabs.sticky","navigation.top","toc.follow","search.highlight","search.suggest","search.share"],"search":"../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.action.edit","content.action.view","content.code.select","content.code.copy","content.code.annotate","content.footnote.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.path","navigation.tabs","navigation.tabs.sticky","navigation.top","toc.follow","search.highlight","search.suggest","search.share"],"search":"../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.9f55f5b1.min.js"></script>
+      <script src="../assets/javascripts/bundle.6e5f0216.min.js"></script>
       
         <script src="https://unpkg.com/tablesort@5.7.1/dist/tablesort.min.js"></script>
       

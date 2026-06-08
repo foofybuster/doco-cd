@@ -22,13 +22,13 @@
         <loc>https://doco.cd/next/Deploy-Settings/</loc>
       </url>
       <url>
+        <loc>https://doco.cd/next/Docker-Settings/</loc>
+      </url>
+      <url>
+        <loc>https://doco.cd/next/Git-Settings/</loc>
+      </url>
+      <url>
         <loc>https://doco.cd/next/Poll-Settings/</loc>
-      </url>
-      <url>
-        <loc>https://doco.cd/next/Advanced/Swarm-Mode/</loc>
-      </url>
-      <url>
-        <loc>https://doco.cd/next/Advanced/Private-Container-Registries/</loc>
       </url>
       <url>
         <loc>https://doco.cd/next/Advanced/Encryption/</loc>
@@ -49,6 +49,9 @@
         <loc>https://doco.cd/next/External-Secrets/1Password/</loc>
       </url>
       <url>
+        <loc>https://doco.cd/next/External-Secrets/1Password-Connect/</loc>
+      </url>
+      <url>
         <loc>https://doco.cd/next/External-Secrets/Infisical/</loc>
       </url>
       <url>
@@ -58,16 +61,40 @@
         <loc>https://doco.cd/next/External-Secrets/Webhook/</loc>
       </url>
       <url>
+        <loc>https://doco.cd/next/Advanced/Job-Scheduling/</loc>
+      </url>
+      <url>
         <loc>https://doco.cd/next/Advanced/Notifications/</loc>
       </url>
       <url>
+        <loc>https://doco.cd/next/Advanced/OCI/Artifact-Usage/</loc>
+      </url>
+      <url>
+        <loc>https://doco.cd/next/Advanced/OCI/Polling/</loc>
+      </url>
+      <url>
+        <loc>https://doco.cd/next/Advanced/OCI/Trust-Policy/</loc>
+      </url>
+      <url>
+        <loc>https://doco.cd/next/Advanced/OCI/Webhooks/</loc>
+      </url>
+      <url>
         <loc>https://doco.cd/next/Advanced/Pre-Post-Deployment-Scripts/</loc>
+      </url>
+      <url>
+        <loc>https://doco.cd/next/Advanced/Private-Container-Registries/</loc>
+      </url>
+      <url>
+        <loc>https://doco.cd/next/Advanced/Swarm-Mode/</loc>
       </url>
       <url>
         <loc>https://doco.cd/next/Advanced/Tips-and-Tricks/</loc>
       </url>
       <url>
         <loc>https://doco.cd/next/Core-Concepts/</loc>
+      </url>
+      <url>
+        <loc>https://doco.cd/next/Endpoints/Healthcheck/</loc>
       </url>
       <url>
         <loc>https://doco.cd/next/Endpoints/Metrics/</loc>

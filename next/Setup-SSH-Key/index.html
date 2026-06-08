@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../images/doco-cd_containers.svg">
-      <meta name="generator" content="zensical-0.0.34">
+      <meta name="generator" content="zensical-0.0.44">
     
     
   
@@ -40,7 +40,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.53a7feaf.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.fba56155.min.css">
       
         
           
@@ -68,7 +68,7 @@
     
       <link rel="stylesheet" href="../stylesheets/navigation.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,a=__md_scope)=>JSON.parse(t.getItem(a.pathname+"."+e)),__md_set=(e,t,a=localStorage,_=__md_scope)=>{try{a.setItem(_.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
   
@@ -147,10 +147,31 @@
           <aside class="md-banner md-banner--warning">
             <div class="md-banner__inner md-grid md-typeset">
               
-  You're not viewing the latest version.
-  <a href="../../latest/Setup-SSH-Key/">
-    <strong>Click here to go to latest.</strong>
-  </a>
+  <span data-next-version-message hidden>
+    You're viewing the <strong>unreleased</strong> (next) version of this documentation. Content may be incomplete or subject to change.
+    <a href="../../latest/Setup-SSH-Key/">
+      <strong>Click here to go to the latest stable version.</strong>
+    </a>
+  </span>
+  <span data-non-next-version-message>
+    You're not viewing the latest version.
+    <a href="../../latest/Setup-SSH-Key/">
+      <strong>Click here to go to latest.</strong>
+    </a>
+  </span>
+  <script>
+    (function () {
+      var path = window.location.pathname || "";
+      var isNextVersion = /(^|\/)next(\/|$)/.test(path);
+      var nextMessage = document.querySelector("[data-next-version-message]");
+      var nonNextMessage = document.querySelector("[data-non-next-version-message]");
+      if (!nextMessage || !nonNextMessage) {
+        return;
+      }
+      nextMessage.hidden = !isNextVersion;
+      nonNextMessage.hidden = isNextVersion;
+    })();
+  </script>
 
             </div>
             <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL(".."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
@@ -290,6 +311,19 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../Getting-Started/" class="md-tabs__link">
@@ -308,6 +342,21 @@
   
   
   
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
     
     
       <li class="md-tabs__item">
@@ -328,9 +377,32 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
-        <a href="../Advanced/Swarm-Mode/" class="md-tabs__link">
+        <a href="../Advanced/Encryption/" class="md-tabs__link">
           
   
   Advanced
@@ -346,6 +418,25 @@
   
   
   
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
     
     
       <li class="md-tabs__item">
@@ -456,8 +547,7 @@
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -512,8 +602,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -528,8 +617,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Getting Started
-  
+  Getting Started
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -548,8 +636,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -576,8 +663,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Access Token
-  
+  Setup Access Token
 
     
   </span>
@@ -613,8 +699,7 @@
   <span class="md-ellipsis">
     
   
-    Setup SSH Key
-  
+  Setup SSH Key
 
     
   </span>
@@ -631,8 +716,7 @@
   <span class="md-ellipsis">
     
   
-    Setup SSH Key
-  
+  Setup SSH Key
 
     
   </span>
@@ -660,9 +744,9 @@
         <li class="md-nav__item">
   <a href="#generate-ssh-key-pair" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Generate SSH Key Pair
-      
+      </span>
     </span>
   </a>
   
@@ -671,9 +755,9 @@
         <li class="md-nav__item">
   <a href="#add-public-key-to-git-provider" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Add Public Key to Git Provider
-      
+      </span>
     </span>
   </a>
   
@@ -683,9 +767,9 @@
           <li class="md-nav__item">
   <a href="#test-ssh-connection" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Test SSH Connection
-      
+      </span>
     </span>
   </a>
   
@@ -699,9 +783,9 @@
         <li class="md-nav__item">
   <a href="#configure-doco-cd-to-use-the-private-key" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Configure doco-cd to use the Private Key
-      
+      </span>
     </span>
   </a>
   
@@ -730,8 +814,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Webhook
-  
+  Setup Webhook
 
     
   </span>
@@ -759,6 +842,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -787,8 +874,7 @@
   <span class="md-ellipsis">
     
   
-    Configuration
-  
+  Configuration
 
     
   </span>
@@ -803,8 +889,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Configuration
-  
+  Configuration
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -823,8 +908,7 @@
   <span class="md-ellipsis">
     
   
-    App Settings
-  
+  App Settings
 
     
   </span>
@@ -851,8 +935,61 @@
   <span class="md-ellipsis">
     
   
-    Deploy Settings
+  Deploy Settings
+
+    
+  </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Docker-Settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker Settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Git-Settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Git Settings
 
     
   </span>
@@ -879,8 +1016,7 @@
   <span class="md-ellipsis">
     
   
-    Poll Settings
-  
+  Poll Settings
 
     
   </span>
@@ -908,6 +1044,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -944,8 +1084,7 @@
   <span class="md-ellipsis">
     
   
-    Advanced
-  
+  Advanced
 
     
   </span>
@@ -960,67 +1099,10 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Advanced
-  
+  Advanced
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Advanced/Swarm-Mode/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Swarm Mode
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Advanced/Private-Container-Registries/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Private Container Registries
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -1036,8 +1118,7 @@
   <span class="md-ellipsis">
     
   
-    Encryption
-  
+  Encryption
 
     
   </span>
@@ -1061,6 +1142,8 @@
       
         
           
+        
+      
         
       
         
@@ -1088,7 +1171,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1099,8 +1182,7 @@
   <span class="md-ellipsis">
     
   
-    External Secrets
-  
+  External Secrets
 
     
   </span>
@@ -1110,19 +1192,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    External Secrets
-  
+  External Secrets
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -1143,8 +1224,7 @@
   <span class="md-ellipsis">
     
   
-    AWS Secrets Manager
-  
+  AWS Secrets Manager
 
     
   </span>
@@ -1171,8 +1251,7 @@
   <span class="md-ellipsis">
     
   
-    Bitwarden Secrets Manager
-  
+  Bitwarden Secrets Manager
 
     
   </span>
@@ -1199,8 +1278,7 @@
   <span class="md-ellipsis">
     
   
-    Bitwarden Vault / Vaultwarden
-  
+  Bitwarden Vault / Vaultwarden
 
     
   </span>
@@ -1227,8 +1305,34 @@
   <span class="md-ellipsis">
     
   
-    1Password
+  1Password
+
+    
+  </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../External-Secrets/1Password-Connect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1Password Connect
 
     
   </span>
@@ -1255,8 +1359,7 @@
   <span class="md-ellipsis">
     
   
-    Infisical
-  
+  Infisical
 
     
   </span>
@@ -1283,8 +1386,7 @@
   <span class="md-ellipsis">
     
   
-    OpenBao
-  
+  OpenBao
 
     
   </span>
@@ -1311,8 +1413,7 @@
   <span class="md-ellipsis">
     
   
-    Webhook
-  
+  Webhook
 
     
   </span>
@@ -1340,15 +1441,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../Advanced/Notifications/" class="md-nav__link">
+      <a href="../Advanced/Job-Scheduling/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Notifications
-  
+  Job Scheduling / Cron Jobs
 
     
   </span>
@@ -1368,6 +1468,207 @@
   
   
     <li class="md-nav__item">
+      <a href="../Advanced/Notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notifications
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OCI Artifacts
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  OCI Artifacts
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Advanced/OCI/Artifact-Usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Artifact Usage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Advanced/OCI/Polling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polling
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Advanced/OCI/Trust-Policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trust Policy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Advanced/OCI/Webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Webhooks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../Advanced/Pre-Post-Deployment-Scripts/" class="md-nav__link">
         
   
@@ -1375,8 +1676,61 @@
   <span class="md-ellipsis">
     
   
-    Pre- / Post-Deployment Scripts
+  Pre- / Post-Deployment Scripts
+
+    
+  </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Advanced/Private-Container-Registries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Private Container Registries
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Advanced/Swarm-Mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Swarm Mode
 
     
   </span>
@@ -1403,8 +1757,7 @@
   <span class="md-ellipsis">
     
   
-    Tips & Tricks
-  
+  Tips & Tricks
 
     
   </span>
@@ -1468,8 +1821,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
-  
+  Reference
 
     
   </span>
@@ -1484,8 +1836,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
-  
+  Reference
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -1504,8 +1855,7 @@
   <span class="md-ellipsis">
     
   
-    Core Concepts
-  
+  Core Concepts
 
     
   </span>
@@ -1526,6 +1876,8 @@
   
     
     
+      
+        
       
         
       
@@ -1554,8 +1906,7 @@
   <span class="md-ellipsis">
     
   
-    Endpoints
-  
+  Endpoints
 
     
   </span>
@@ -1570,11 +1921,37 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Endpoints
-  
+  Endpoints
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Endpoints/Healthcheck/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Healthcheck
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1590,8 +1967,7 @@
   <span class="md-ellipsis">
     
   
-    Prometheus Metrics / Monitoring
-  
+  Prometheus Metrics / Monitoring
 
     
   </span>
@@ -1618,8 +1994,7 @@
   <span class="md-ellipsis">
     
   
-    REST API
-  
+  REST API
 
     
   </span>
@@ -1646,8 +2021,7 @@
   <span class="md-ellipsis">
     
   
-    Webhook Listener
-  
+  Webhook Listener
 
     
   </span>
@@ -1682,8 +2056,7 @@
   <span class="md-ellipsis">
     
   
-    Known Limitations
-  
+  Known Limitations
 
     
   </span>
@@ -1710,8 +2083,7 @@
   <span class="md-ellipsis">
     
   
-    Contributing
-  
+  Contributing
 
     
   </span>
@@ -1738,8 +2110,7 @@
   <span class="md-ellipsis">
     
   
-    Documentation
-  
+  Documentation
 
     
   </span>
@@ -1766,8 +2137,7 @@
   <span class="md-ellipsis">
     
   
-    Security Policy
-  
+  Security Policy
 
     
   </span>
@@ -1794,8 +2164,7 @@
   <span class="md-ellipsis">
     
   
-    License
-  
+  License
 
     
   </span>
@@ -1829,8 +2198,7 @@
   <span class="md-ellipsis">
     
   
-    Releases
-  
+  Releases
 
     
   </span>
@@ -1856,8 +2224,7 @@
   <span class="md-ellipsis">
     
   
-    Status
-  
+  Status
 
     
   </span>
@@ -1912,9 +2279,9 @@
         <li class="md-nav__item">
   <a href="#generate-ssh-key-pair" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Generate SSH Key Pair
-      
+      </span>
     </span>
   </a>
   
@@ -1923,9 +2290,9 @@
         <li class="md-nav__item">
   <a href="#add-public-key-to-git-provider" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Add Public Key to Git Provider
-      
+      </span>
     </span>
   </a>
   
@@ -1935,9 +2302,9 @@
           <li class="md-nav__item">
   <a href="#test-ssh-connection" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Test SSH Connection
-      
+      </span>
     </span>
   </a>
   
@@ -1951,9 +2318,9 @@
         <li class="md-nav__item">
   <a href="#configure-doco-cd-to-use-the-private-key" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Configure doco-cd to use the Private Key
-      
+      </span>
     </span>
   </a>
   
@@ -1986,6 +2353,7 @@
     <li class="md-path__item">
       <a href="./.." class="md-path__link">
         
+  
   <span class="md-ellipsis">
     Home
   </span>
@@ -2001,9 +2369,23 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
       <li class="md-path__item">
         <a href="../Getting-Started/" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     Getting Started
   </span>
@@ -2040,6 +2422,10 @@
 
 <h1 id="setup-ssh-key">Setup SSH Key<a class="headerlink" href="#setup-ssh-key" title="Permanent link">&para;</a></h1>
 <p>This page shows how to set up SSH keys for your deployments.</p>
+<div class="admonition info">
+<p class="admonition-title">Using GitHub Apps</p>
+<p>If you use GitHub, you can also authenticate using a <a data-preview="" href="../Git-Settings/#github-apps">GitHub App</a>.</p>
+</div>
 <div class="admonition quote">
 <p class="admonition-title">About SSH Keys</p>
 <p>SSH keys are used to authenticate with your Git provider (GitHub, GitLab, Bitbucket, etc.) and to clone or fetch your repositories via SSH.
@@ -2072,13 +2458,18 @@ For example:
 <h2 id="configure-doco-cd-to-use-the-private-key">Configure doco-cd to use the Private Key<a class="headerlink" href="#configure-doco-cd-to-use-the-private-key" title="Permanent link">&para;</a></h2>
 <p>You need to configure doco-cd to use the private key (<code>id_ed25519</code> or the file path you specified) for SSH authentication.
 See the app config on the <a data-preview="" href="../App-Settings/">App Settings</a> wiki page for more information on how to set the SSH private key in doco-cd.</p>
+<div class="admonition tip">
+<p class="admonition-title">About Git Authentication</p>
+<p>See <a data-preview="" href="../Git-Settings/#authentication">Git Authentication</a> for more information on how doco-cd handles Git authentication 
+and how to set up global and per-domain credentials.</p>
+</div>
 <p>An example using Docker Compose:</p>
 <div class="language-yaml highlight"><span class="filename">docker-compose.yml</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">services</span><span class="p">:</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">app</span><span class="p">:</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">doco-cd</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">      </span><span class="nt">SSH_PRIVATE_KEY_FILE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/secrets/ssh_private_key</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">      </span><span class="nt">SSH_PRIVATE_KEY_PASSPHRASE</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w">  </span><span class="c1"># Optional, only if you set a passphrase when generating the key</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">      </span><span class="nt">SSH_PRIVATE_KEY_PASSPHRASE</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="c1"># (1)!</span>
 </span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">secrets</span><span class="p">:</span>
 </span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ssh_private_key</span>
 </span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
@@ -2086,6 +2477,9 @@ See the app config on the <a data-preview="" href="../App-Settings/">App Setting
 </span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">  </span><span class="nt">ssh_private_key</span><span class="p">:</span>
 </span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./path/to/your/id_ed25519</span>
 </span></code></pre></div>
+<ol>
+<li>Optional, only needed if you set a passphrase when generating the SSH key pair.</li>
+</ol>
 
 
   <nav class="md-tags" >
@@ -2233,10 +2627,10 @@ See the app config on the <a data-preview="" href="../App-Settings/">App Setting
     
       
       
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.action.edit","content.action.view","content.code.select","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.path","navigation.tabs","navigation.tabs.sticky","navigation.top","toc.follow","search.highlight","search.suggest","search.share"],"search":"../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.action.edit","content.action.view","content.code.select","content.code.copy","content.code.annotate","content.footnote.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.path","navigation.tabs","navigation.tabs.sticky","navigation.top","toc.follow","search.highlight","search.suggest","search.share"],"search":"../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.9f55f5b1.min.js"></script>
+      <script src="../assets/javascripts/bundle.6e5f0216.min.js"></script>
       
         <script src="https://unpkg.com/tablesort@5.7.1/dist/tablesort.min.js"></script>
       

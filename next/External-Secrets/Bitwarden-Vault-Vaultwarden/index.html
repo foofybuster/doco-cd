@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../images/doco-cd_containers.svg">
-      <meta name="generator" content="zensical-0.0.34">
+      <meta name="generator" content="zensical-0.0.44">
     
     
   
@@ -40,7 +40,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.53a7feaf.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.fba56155.min.css">
       
         
           
@@ -68,7 +68,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/navigation.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,a=__md_scope)=>JSON.parse(t.getItem(a.pathname+"."+e)),__md_set=(e,t,a=localStorage,_=__md_scope)=>{try{a.setItem(_.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
   
@@ -147,10 +147,31 @@
           <aside class="md-banner md-banner--warning">
             <div class="md-banner__inner md-grid md-typeset">
               
-  You're not viewing the latest version.
-  <a href="../../../latest/External-Secrets/Bitwarden-Vault-Vaultwarden/">
-    <strong>Click here to go to latest.</strong>
-  </a>
+  <span data-next-version-message hidden>
+    You're viewing the <strong>unreleased</strong> (next) version of this documentation. Content may be incomplete or subject to change.
+    <a href="../../../latest/External-Secrets/Bitwarden-Vault-Vaultwarden/">
+      <strong>Click here to go to the latest stable version.</strong>
+    </a>
+  </span>
+  <span data-non-next-version-message>
+    You're not viewing the latest version.
+    <a href="../../../latest/External-Secrets/Bitwarden-Vault-Vaultwarden/">
+      <strong>Click here to go to latest.</strong>
+    </a>
+  </span>
+  <script>
+    (function () {
+      var path = window.location.pathname || "";
+      var isNextVersion = /(^|\/)next(\/|$)/.test(path);
+      var nextMessage = document.querySelector("[data-next-version-message]");
+      var nonNextMessage = document.querySelector("[data-non-next-version-message]");
+      if (!nextMessage || !nonNextMessage) {
+        return;
+      }
+      nextMessage.hidden = !isNextVersion;
+      nonNextMessage.hidden = isNextVersion;
+    })();
+  </script>
 
             </div>
             <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../.."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
@@ -288,6 +309,19 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../Getting-Started/" class="md-tabs__link">
@@ -306,6 +340,21 @@
   
   
   
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
     
     
       <li class="md-tabs__item">
@@ -328,9 +377,32 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../../Advanced/Swarm-Mode/" class="md-tabs__link">
+        <a href="../../Advanced/Encryption/" class="md-tabs__link">
           
   
   Advanced
@@ -346,6 +418,25 @@
   
   
   
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
     
     
       <li class="md-tabs__item">
@@ -456,8 +547,7 @@
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -507,8 +597,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -523,8 +612,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Getting Started
-  
+  Getting Started
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -543,8 +631,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -571,8 +658,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Access Token
-  
+  Setup Access Token
 
     
   </span>
@@ -599,8 +685,7 @@
   <span class="md-ellipsis">
     
   
-    Setup SSH Key
-  
+  Setup SSH Key
 
     
   </span>
@@ -627,8 +712,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Webhook
-  
+  Setup Webhook
 
     
   </span>
@@ -656,6 +740,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -684,8 +772,7 @@
   <span class="md-ellipsis">
     
   
-    Configuration
-  
+  Configuration
 
     
   </span>
@@ -700,8 +787,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Configuration
-  
+  Configuration
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -720,8 +806,7 @@
   <span class="md-ellipsis">
     
   
-    App Settings
-  
+  App Settings
 
     
   </span>
@@ -748,8 +833,61 @@
   <span class="md-ellipsis">
     
   
-    Deploy Settings
+  Deploy Settings
+
+    
+  </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Docker-Settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker Settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Git-Settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Git Settings
 
     
   </span>
@@ -776,8 +914,7 @@
   <span class="md-ellipsis">
     
   
-    Poll Settings
-  
+  Poll Settings
 
     
   </span>
@@ -807,6 +944,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -846,8 +987,7 @@
   <span class="md-ellipsis">
     
   
-    Advanced
-  
+  Advanced
 
     
   </span>
@@ -862,67 +1002,10 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Advanced
-  
+  Advanced
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../Advanced/Swarm-Mode/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Swarm Mode
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../Advanced/Private-Container-Registries/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Private Container Registries
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -938,8 +1021,7 @@
   <span class="md-ellipsis">
     
   
-    Encryption
-  
+  Encryption
 
     
   </span>
@@ -965,6 +1047,8 @@
       
         
           
+        
+      
         
       
         
@@ -992,7 +1076,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -1003,8 +1087,7 @@
   <span class="md-ellipsis">
     
   
-    External Secrets
-  
+  External Secrets
 
     
   </span>
@@ -1014,19 +1097,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    External Secrets
-  
+  External Secrets
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -1047,8 +1129,7 @@
   <span class="md-ellipsis">
     
   
-    AWS Secrets Manager
-  
+  AWS Secrets Manager
 
     
   </span>
@@ -1075,8 +1156,7 @@
   <span class="md-ellipsis">
     
   
-    Bitwarden Secrets Manager
-  
+  Bitwarden Secrets Manager
 
     
   </span>
@@ -1112,8 +1192,7 @@
   <span class="md-ellipsis">
     
   
-    Bitwarden Vault / Vaultwarden
-  
+  Bitwarden Vault / Vaultwarden
 
     
   </span>
@@ -1130,8 +1209,7 @@
   <span class="md-ellipsis">
     
   
-    Bitwarden Vault / Vaultwarden
-  
+  Bitwarden Vault / Vaultwarden
 
     
   </span>
@@ -1159,9 +1237,9 @@
         <li class="md-nav__item">
   <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         How It Works
-      
+      </span>
     </span>
   </a>
   
@@ -1170,9 +1248,9 @@
         <li class="md-nav__item">
   <a href="#architecture-overview" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Architecture Overview
-      
+      </span>
     </span>
   </a>
   
@@ -1181,9 +1259,9 @@
         <li class="md-nav__item">
   <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Prerequisites
-      
+      </span>
     </span>
   </a>
   
@@ -1192,9 +1270,9 @@
         <li class="md-nav__item">
   <a href="#setup-steps" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Setup Steps
-      
+      </span>
     </span>
   </a>
   
@@ -1204,9 +1282,9 @@
           <li class="md-nav__item">
   <a href="#example-compose-setup" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Example compose setup
-      
+      </span>
     </span>
   </a>
   
@@ -1215,21 +1293,20 @@
           <li class="md-nav__item">
   <a href="#environment-variables" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Environment variables
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Environment variables">
-      <ul class="md-nav__list">
+</li>
         
           <li class="md-nav__item">
   <a href="#finding-item-uuids" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Finding Item UUIDs
-      
+      </span>
     </span>
   </a>
   
@@ -1239,9 +1316,9 @@
           <li class="md-nav__item">
   <a href="#using-bitwarden-cli" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Using Bitwarden CLI
-      
+      </span>
     </span>
   </a>
   
@@ -1250,16 +1327,11 @@
           <li class="md-nav__item">
   <a href="#using-bitwarden-web-vault" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Using Bitwarden Web Vault
-      
+      </span>
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
         
@@ -1271,31 +1343,20 @@
           <li class="md-nav__item">
   <a href="#example-webhook-store-file-for-bitwarden-vault" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Example webhook store file for Bitwarden Vault
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#minimal-doco-cdyml-example" class="md-nav__link">
+  <a href="#example-doco-cdyml-with-bitwarden-vault-secrets" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Minimal .doco-cd.yml example
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#extended-doco-cdyml-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Extended .doco-cd.yml example
-      
+      <span class="md-typeset">
+        Example <code>.doco-cd.yml</code> with Bitwarden Vault secrets
+      </span>
     </span>
   </a>
   
@@ -1329,8 +1390,34 @@
   <span class="md-ellipsis">
     
   
-    1Password
+  1Password
+
+    
+  </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1Password-Connect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1Password Connect
 
     
   </span>
@@ -1357,8 +1444,7 @@
   <span class="md-ellipsis">
     
   
-    Infisical
-  
+  Infisical
 
     
   </span>
@@ -1385,8 +1471,7 @@
   <span class="md-ellipsis">
     
   
-    OpenBao
-  
+  OpenBao
 
     
   </span>
@@ -1413,8 +1498,7 @@
   <span class="md-ellipsis">
     
   
-    Webhook
-  
+  Webhook
 
     
   </span>
@@ -1442,15 +1526,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../Advanced/Notifications/" class="md-nav__link">
+      <a href="../../Advanced/Job-Scheduling/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Notifications
-  
+  Job Scheduling / Cron Jobs
 
     
   </span>
@@ -1470,6 +1553,207 @@
   
   
     <li class="md-nav__item">
+      <a href="../../Advanced/Notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notifications
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OCI Artifacts
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  OCI Artifacts
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Advanced/OCI/Artifact-Usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Artifact Usage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Advanced/OCI/Polling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polling
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Advanced/OCI/Trust-Policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trust Policy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Advanced/OCI/Webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Webhooks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../Advanced/Pre-Post-Deployment-Scripts/" class="md-nav__link">
         
   
@@ -1477,8 +1761,61 @@
   <span class="md-ellipsis">
     
   
-    Pre- / Post-Deployment Scripts
+  Pre- / Post-Deployment Scripts
+
+    
+  </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Advanced/Private-Container-Registries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Private Container Registries
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Advanced/Swarm-Mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Swarm Mode
 
     
   </span>
@@ -1505,8 +1842,7 @@
   <span class="md-ellipsis">
     
   
-    Tips & Tricks
-  
+  Tips & Tricks
 
     
   </span>
@@ -1570,8 +1906,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
-  
+  Reference
 
     
   </span>
@@ -1586,8 +1921,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
-  
+  Reference
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -1606,8 +1940,7 @@
   <span class="md-ellipsis">
     
   
-    Core Concepts
-  
+  Core Concepts
 
     
   </span>
@@ -1628,6 +1961,8 @@
   
     
     
+      
+        
       
         
       
@@ -1656,8 +1991,7 @@
   <span class="md-ellipsis">
     
   
-    Endpoints
-  
+  Endpoints
 
     
   </span>
@@ -1672,11 +2006,37 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Endpoints
-  
+  Endpoints
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Endpoints/Healthcheck/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Healthcheck
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1692,8 +2052,7 @@
   <span class="md-ellipsis">
     
   
-    Prometheus Metrics / Monitoring
-  
+  Prometheus Metrics / Monitoring
 
     
   </span>
@@ -1720,8 +2079,7 @@
   <span class="md-ellipsis">
     
   
-    REST API
-  
+  REST API
 
     
   </span>
@@ -1748,8 +2106,7 @@
   <span class="md-ellipsis">
     
   
-    Webhook Listener
-  
+  Webhook Listener
 
     
   </span>
@@ -1784,8 +2141,7 @@
   <span class="md-ellipsis">
     
   
-    Known Limitations
-  
+  Known Limitations
 
     
   </span>
@@ -1812,8 +2168,7 @@
   <span class="md-ellipsis">
     
   
-    Contributing
-  
+  Contributing
 
     
   </span>
@@ -1840,8 +2195,7 @@
   <span class="md-ellipsis">
     
   
-    Documentation
-  
+  Documentation
 
     
   </span>
@@ -1868,8 +2222,7 @@
   <span class="md-ellipsis">
     
   
-    Security Policy
-  
+  Security Policy
 
     
   </span>
@@ -1896,8 +2249,7 @@
   <span class="md-ellipsis">
     
   
-    License
-  
+  License
 
     
   </span>
@@ -1931,8 +2283,7 @@
   <span class="md-ellipsis">
     
   
-    Releases
-  
+  Releases
 
     
   </span>
@@ -1958,8 +2309,7 @@
   <span class="md-ellipsis">
     
   
-    Status
-  
+  Status
 
     
   </span>
@@ -2014,9 +2364,9 @@
         <li class="md-nav__item">
   <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         How It Works
-      
+      </span>
     </span>
   </a>
   
@@ -2025,9 +2375,9 @@
         <li class="md-nav__item">
   <a href="#architecture-overview" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Architecture Overview
-      
+      </span>
     </span>
   </a>
   
@@ -2036,9 +2386,9 @@
         <li class="md-nav__item">
   <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Prerequisites
-      
+      </span>
     </span>
   </a>
   
@@ -2047,9 +2397,9 @@
         <li class="md-nav__item">
   <a href="#setup-steps" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Setup Steps
-      
+      </span>
     </span>
   </a>
   
@@ -2059,9 +2409,9 @@
           <li class="md-nav__item">
   <a href="#example-compose-setup" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Example compose setup
-      
+      </span>
     </span>
   </a>
   
@@ -2070,21 +2420,20 @@
           <li class="md-nav__item">
   <a href="#environment-variables" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Environment variables
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Environment variables">
-      <ul class="md-nav__list">
+</li>
         
           <li class="md-nav__item">
   <a href="#finding-item-uuids" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Finding Item UUIDs
-      
+      </span>
     </span>
   </a>
   
@@ -2094,9 +2443,9 @@
           <li class="md-nav__item">
   <a href="#using-bitwarden-cli" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Using Bitwarden CLI
-      
+      </span>
     </span>
   </a>
   
@@ -2105,16 +2454,11 @@
           <li class="md-nav__item">
   <a href="#using-bitwarden-web-vault" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Using Bitwarden Web Vault
-      
+      </span>
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
         
@@ -2126,31 +2470,20 @@
           <li class="md-nav__item">
   <a href="#example-webhook-store-file-for-bitwarden-vault" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Example webhook store file for Bitwarden Vault
-      
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#minimal-doco-cdyml-example" class="md-nav__link">
+  <a href="#example-doco-cdyml-with-bitwarden-vault-secrets" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Minimal .doco-cd.yml example
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#extended-doco-cdyml-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Extended .doco-cd.yml example
-      
+      <span class="md-typeset">
+        Example <code>.doco-cd.yml</code> with Bitwarden Vault secrets
+      </span>
     </span>
   </a>
   
@@ -2188,6 +2521,7 @@
     <li class="md-path__item">
       <a href="../.." class="md-path__link">
         
+  
   <span class="md-ellipsis">
     Home
   </span>
@@ -2203,9 +2537,33 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
       <li class="md-path__item">
-        <a href="../../Advanced/Swarm-Mode/" class="md-path__link">
+        <a href="../../Advanced/Encryption/" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     Advanced
   </span>
@@ -2221,9 +2579,35 @@
   
     
     
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
       <li class="md-path__item">
         <a href="../" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     External Secrets
   </span>
@@ -2337,18 +2721,48 @@ Instead, treat it as the additional services, environment variables, volumes, an
 <p class="admonition-title">Note</p>
 <p>For all configuration options, refer to the image documentation at <a href="https://github.com/kimdre/bitwarden-rest-api-server#getting-started">https://github.com/kimdre/bitwarden-rest-api-server#getting-started</a>.</p>
 </div>
-<ul>
-<li><code>BW_HOST</code> (optional) - Bitwarden or Vaultwarden API host. Defaults to <code>https://vault.bitwarden.com</code>.<br />
-  For Vaultwarden, use your self-hosted instance URL (e.g., <code>https://vault.example.com</code>)</li>
-<li><code>BW_CLIENTID</code> (required) - Client ID from your personal API Key credentials</li>
-<li><code>BW_CLIENTSECRET</code> (required) - Client Secret from your personal API Key credentials</li>
-<li><code>BW_PASSWORD</code> (required) - Master password for your Bitwarden account</li>
-</ul>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BW_HOST</code></td>
+<td>No</td>
+<td>Bitwarden or Vaultwarden API host.</br>For Vaultwarden, use your self-hosted instance URL (for example, <code>https://vault.example.com</code>).</td>
+<td><code>https://vault.bitwarden.com</code></td>
+</tr>
+<tr>
+<td><code>BW_CLIENTID</code></td>
+<td>Yes</td>
+<td>Client ID from your personal API Key credentials.</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td><code>BW_CLIENTSECRET</code></td>
+<td>Yes</td>
+<td>Client Secret from your personal API Key credentials.</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td><code>BW_PASSWORD</code></td>
+<td>Yes</td>
+<td>Master password for your Bitwarden account.</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
 <p>Store these values in a <code>.env</code> file or set them inside the compose file.</p>
 <p>For detailed information on setting up your personal API Key, see: <a href="https://bitwarden.com/help/personal-api-key/">https://bitwarden.com/help/personal-api-key/</a></p>
-<h4 id="finding-item-uuids">Finding Item UUIDs<a class="headerlink" href="#finding-item-uuids" title="Permanent link">&para;</a></h4>
-<p>To reference secrets from Bitwarden in your <code>.doco-cd.yml</code>, you need the UUID of the Bitwarden item (vault entry).</p>
-<h5 id="using-bitwarden-cli">Using Bitwarden CLI<a class="headerlink" href="#using-bitwarden-cli" title="Permanent link">&para;</a></h5>
+<h3 id="finding-item-uuids">Finding Item UUIDs<a class="headerlink" href="#finding-item-uuids" title="Permanent link">&para;</a></h3>
+<p>To reference secrets from Bitwarden in your <code>.doco-cd.yml</code>, you need the <abbr title="Universally Unique Identifier">UUID</abbr> of the Bitwarden item (vault entry).
+A <abbr title="Universally Unique Identifier">UUID</abbr> has the format <code>12345678-aaaa-bbbb-cccc-123456789abc</code>.</p>
+<h4 id="using-bitwarden-cli">Using Bitwarden CLI<a class="headerlink" href="#using-bitwarden-cli" title="Permanent link">&para;</a></h4>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Login to Bitwarden (if not already logged in)</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>bw<span class="w"> </span>login<span class="w"> </span>your-email@example.com
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -2377,11 +2791,11 @@ Instead, treat it as the additional services, environment variables, volumes, an
 </span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">  </span><span class="p">}</span>
 </span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="p">]</span>
 </span></code></pre></div>
-<h5 id="using-bitwarden-web-vault">Using Bitwarden Web Vault<a class="headerlink" href="#using-bitwarden-web-vault" title="Permanent link">&para;</a></h5>
+<h4 id="using-bitwarden-web-vault">Using Bitwarden Web Vault<a class="headerlink" href="#using-bitwarden-web-vault" title="Permanent link">&para;</a></h4>
 <ol>
 <li>Open your Bitwarden vault at <a href="https://vault.bitwarden.com">https://vault.bitwarden.com</a> (or your Vaultwarden URL)</li>
 <li>Click on an item to view its details</li>
-<li>The UUID can be found in the URL (<code>itemId=&lt;UUID&gt;</code>)</li>
+<li>The <abbr title="Universally Unique Identifier">UUID</abbr> can be found in the URL (<code>itemId=&lt;UUID&gt;</code>)</li>
 </ol>
 <h3 id="example-webhook-store-file-for-bitwarden-vault">Example webhook store file for Bitwarden Vault<a class="headerlink" href="#example-webhook-store-file-for-bitwarden-vault" title="Permanent link">&para;</a></h3>
 <div class="language-yaml highlight"><span class="filename">secret-store.yml</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">stores</span><span class="p">:</span>
@@ -2404,7 +2818,10 @@ Instead, treat it as the additional services, environment variables, volumes, an
 <li><code>bitwarden-login</code> fetches built-in login fields such as <code>username</code> and <code>password</code></li>
 <li><code>bitwarden-fields</code> fetches custom fields by name</li>
 </ul>
-<h3 id="minimal-doco-cdyml-example">Minimal <code>.doco-cd.yml</code> example<a class="headerlink" href="#minimal-doco-cdyml-example" title="Permanent link">&para;</a></h3>
+<h3 id="example-doco-cdyml-with-bitwarden-vault-secrets">Example <code>.doco-cd.yml</code> with Bitwarden Vault secrets<a class="headerlink" href="#example-doco-cdyml-with-bitwarden-vault-secrets" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="example-doco-cdyml-with-bitwarden-vault-secrets-basic-example" name="__tabbed_1" type="radio" /><input id="example-doco-cdyml-with-bitwarden-vault-secrets-extended-example" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="example-doco-cdyml-with-bitwarden-vault-secrets-basic-example">Basic example</label><label for="example-doco-cdyml-with-bitwarden-vault-secrets-extended-example">Extended example</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="language-yaml highlight"><span class="filename">.doco-cd.yml</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">myapp</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nt">external_secrets</span><span class="p">:</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">DB_PASSWORD</span><span class="p">:</span>
@@ -2413,7 +2830,8 @@ Instead, treat it as the additional services, environment variables, volumes, an
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">      </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12345678-aaaa-bbbb-cccc-123456789abc</span>
 </span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">      </span><span class="nt">property</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">password</span>
 </span></code></pre></div>
-<h3 id="extended-doco-cdyml-example">Extended <code>.doco-cd.yml</code> example<a class="headerlink" href="#extended-doco-cdyml-example" title="Permanent link">&para;</a></h3>
+</div>
+<div class="tabbed-block">
 <div class="language-yaml highlight"><span class="filename">.doco-cd.yml</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">myapp</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">external_secrets</span><span class="p">:</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">DB_USERNAME</span><span class="p">:</span>
@@ -2434,6 +2852,9 @@ Instead, treat it as the additional services, environment variables, volumes, an
 </span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="w">      </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dddddddd-1111-2222-3333-eeeeeeeeeeee</span>
 </span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="w">      </span><span class="nt">property</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">api_key</span>
 </span></code></pre></div>
+</div>
+</div>
+</div>
 <p>With this setup, Doco-CD resolves the secret value by:</p>
 <ol>
 <li>rendering the configured store templates using <code>remote_ref</code></li>
@@ -2594,10 +3015,10 @@ Instead, treat it as the additional services, environment variables, volumes, an
     
       
       
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.action.view","content.code.select","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.path","navigation.tabs","navigation.tabs.sticky","navigation.top","toc.follow","search.highlight","search.suggest","search.share"],"search":"../../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.action.view","content.code.select","content.code.copy","content.code.annotate","content.footnote.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.path","navigation.tabs","navigation.tabs.sticky","navigation.top","toc.follow","search.highlight","search.suggest","search.share"],"search":"../../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.9f55f5b1.min.js"></script>
+      <script src="../../assets/javascripts/bundle.6e5f0216.min.js"></script>
       
         <script src="https://unpkg.com/tablesort@5.7.1/dist/tablesort.min.js"></script>
       

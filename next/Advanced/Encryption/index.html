@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://doco.cd/next/Advanced/Encryption/">
       
       
-        <link rel="prev" href="../Private-Container-Registries/">
+        <link rel="prev" href="../../Poll-Settings/">
       
       
         <link rel="next" href="../../External-Secrets/">
@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../images/doco-cd_containers.svg">
-      <meta name="generator" content="zensical-0.0.34">
+      <meta name="generator" content="zensical-0.0.44">
     
     
   
@@ -40,7 +40,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.53a7feaf.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.fba56155.min.css">
       
         
           
@@ -68,7 +68,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/navigation.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,a=__md_scope)=>JSON.parse(t.getItem(a.pathname+"."+e)),__md_set=(e,t,a=localStorage,_=__md_scope)=>{try{a.setItem(_.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
   
@@ -147,10 +147,31 @@
           <aside class="md-banner md-banner--warning">
             <div class="md-banner__inner md-grid md-typeset">
               
-  You're not viewing the latest version.
-  <a href="../../../latest/Advanced/Encryption/">
-    <strong>Click here to go to latest.</strong>
-  </a>
+  <span data-next-version-message hidden>
+    You're viewing the <strong>unreleased</strong> (next) version of this documentation. Content may be incomplete or subject to change.
+    <a href="../../../latest/Advanced/Encryption/">
+      <strong>Click here to go to the latest stable version.</strong>
+    </a>
+  </span>
+  <span data-non-next-version-message>
+    You're not viewing the latest version.
+    <a href="../../../latest/Advanced/Encryption/">
+      <strong>Click here to go to latest.</strong>
+    </a>
+  </span>
+  <script>
+    (function () {
+      var path = window.location.pathname || "";
+      var isNextVersion = /(^|\/)next(\/|$)/.test(path);
+      var nextMessage = document.querySelector("[data-next-version-message]");
+      var nonNextMessage = document.querySelector("[data-non-next-version-message]");
+      if (!nextMessage || !nonNextMessage) {
+        return;
+      }
+      nextMessage.hidden = !isNextVersion;
+      nonNextMessage.hidden = isNextVersion;
+    })();
+  </script>
 
             </div>
             <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../.."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
@@ -288,6 +309,19 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../Getting-Started/" class="md-tabs__link">
@@ -306,6 +340,21 @@
   
   
   
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
     
     
       <li class="md-tabs__item">
@@ -328,9 +377,32 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../Swarm-Mode/" class="md-tabs__link">
+        <a href="././" class="md-tabs__link">
           
   
   Advanced
@@ -346,6 +418,25 @@
   
   
   
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
     
     
       <li class="md-tabs__item">
@@ -456,8 +547,7 @@
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -507,8 +597,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -523,8 +612,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Getting Started
-  
+  Getting Started
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -543,8 +631,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -571,8 +658,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Access Token
-  
+  Setup Access Token
 
     
   </span>
@@ -599,8 +685,7 @@
   <span class="md-ellipsis">
     
   
-    Setup SSH Key
-  
+  Setup SSH Key
 
     
   </span>
@@ -627,8 +712,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Webhook
-  
+  Setup Webhook
 
     
   </span>
@@ -656,6 +740,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -684,8 +772,7 @@
   <span class="md-ellipsis">
     
   
-    Configuration
-  
+  Configuration
 
     
   </span>
@@ -700,8 +787,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Configuration
-  
+  Configuration
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -720,8 +806,7 @@
   <span class="md-ellipsis">
     
   
-    App Settings
-  
+  App Settings
 
     
   </span>
@@ -748,8 +833,61 @@
   <span class="md-ellipsis">
     
   
-    Deploy Settings
+  Deploy Settings
+
+    
+  </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Docker-Settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker Settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Git-Settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Git Settings
 
     
   </span>
@@ -776,8 +914,7 @@
   <span class="md-ellipsis">
     
   
-    Poll Settings
-  
+  Poll Settings
 
     
   </span>
@@ -807,6 +944,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -846,8 +987,7 @@
   <span class="md-ellipsis">
     
   
-    Advanced
-  
+  Advanced
 
     
   </span>
@@ -862,67 +1002,10 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Advanced
-  
+  Advanced
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Swarm-Mode/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Swarm Mode
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Private-Container-Registries/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Private Container Registries
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -947,8 +1030,7 @@
   <span class="md-ellipsis">
     
   
-    Encryption
-  
+  Encryption
 
     
   </span>
@@ -965,8 +1047,7 @@
   <span class="md-ellipsis">
     
   
-    Encryption
-  
+  Encryption
 
     
   </span>
@@ -992,11 +1073,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#how-doco-cd-detects-and-decrypts-encrypted-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How doco-cd detects and decrypts encrypted files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#supported-file-formats" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Supported file formats
-      
+      </span>
     </span>
   </a>
   
@@ -1005,9 +1097,9 @@
         <li class="md-nav__item">
   <a href="#usage-with-sops-and-age" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Usage with SOPS and age
-      
+      </span>
     </span>
   </a>
   
@@ -1016,9 +1108,9 @@
         <li class="md-nav__item">
   <a href="#example-setup-with-sops-and-age" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Example setup with SOPS and age
-      
+      </span>
     </span>
   </a>
   
@@ -1028,9 +1120,9 @@
           <li class="md-nav__item">
   <a href="#doco-cd-configuration" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Doco-CD configuration
-      
+      </span>
     </span>
   </a>
   
@@ -1039,9 +1131,9 @@
           <li class="md-nav__item">
   <a href="#app-configuration-with-sops-encrypted-values" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         App configuration with SOPS-encrypted values
-      
+      </span>
     </span>
   </a>
   
@@ -1050,9 +1142,9 @@
           <li class="md-nav__item">
   <a href="#deployment-with-a-sops-encrypted-file" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Deployment with a SOPS-encrypted file
-      
+      </span>
     </span>
   </a>
   
@@ -1099,6 +1191,8 @@
       
         
       
+        
+      
     
     
     
@@ -1110,7 +1204,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1121,8 +1215,7 @@
   <span class="md-ellipsis">
     
   
-    External Secrets
-  
+  External Secrets
 
     
   </span>
@@ -1132,19 +1225,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    External Secrets
-  
+  External Secrets
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -1165,8 +1257,7 @@
   <span class="md-ellipsis">
     
   
-    AWS Secrets Manager
-  
+  AWS Secrets Manager
 
     
   </span>
@@ -1193,8 +1284,7 @@
   <span class="md-ellipsis">
     
   
-    Bitwarden Secrets Manager
-  
+  Bitwarden Secrets Manager
 
     
   </span>
@@ -1221,8 +1311,7 @@
   <span class="md-ellipsis">
     
   
-    Bitwarden Vault / Vaultwarden
-  
+  Bitwarden Vault / Vaultwarden
 
     
   </span>
@@ -1249,8 +1338,34 @@
   <span class="md-ellipsis">
     
   
-    1Password
+  1Password
+
+    
+  </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../External-Secrets/1Password-Connect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1Password Connect
 
     
   </span>
@@ -1277,8 +1392,7 @@
   <span class="md-ellipsis">
     
   
-    Infisical
-  
+  Infisical
 
     
   </span>
@@ -1305,8 +1419,7 @@
   <span class="md-ellipsis">
     
   
-    OpenBao
-  
+  OpenBao
 
     
   </span>
@@ -1333,8 +1446,7 @@
   <span class="md-ellipsis">
     
   
-    Webhook
-  
+  Webhook
 
     
   </span>
@@ -1362,15 +1474,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../Notifications/" class="md-nav__link">
+      <a href="../Job-Scheduling/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Notifications
-  
+  Job Scheduling / Cron Jobs
 
     
   </span>
@@ -1390,6 +1501,207 @@
   
   
     <li class="md-nav__item">
+      <a href="../Notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notifications
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OCI Artifacts
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  OCI Artifacts
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OCI/Artifact-Usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Artifact Usage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OCI/Polling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polling
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OCI/Trust-Policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trust Policy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OCI/Webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Webhooks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../Pre-Post-Deployment-Scripts/" class="md-nav__link">
         
   
@@ -1397,8 +1709,61 @@
   <span class="md-ellipsis">
     
   
-    Pre- / Post-Deployment Scripts
+  Pre- / Post-Deployment Scripts
+
+    
+  </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Private-Container-Registries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Private Container Registries
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Swarm-Mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Swarm Mode
 
     
   </span>
@@ -1425,8 +1790,7 @@
   <span class="md-ellipsis">
     
   
-    Tips & Tricks
-  
+  Tips & Tricks
 
     
   </span>
@@ -1490,8 +1854,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
-  
+  Reference
 
     
   </span>
@@ -1506,8 +1869,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
-  
+  Reference
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -1526,8 +1888,7 @@
   <span class="md-ellipsis">
     
   
-    Core Concepts
-  
+  Core Concepts
 
     
   </span>
@@ -1548,6 +1909,8 @@
   
     
     
+      
+        
       
         
       
@@ -1576,8 +1939,7 @@
   <span class="md-ellipsis">
     
   
-    Endpoints
-  
+  Endpoints
 
     
   </span>
@@ -1592,11 +1954,37 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Endpoints
-  
+  Endpoints
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Endpoints/Healthcheck/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Healthcheck
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1612,8 +2000,7 @@
   <span class="md-ellipsis">
     
   
-    Prometheus Metrics / Monitoring
-  
+  Prometheus Metrics / Monitoring
 
     
   </span>
@@ -1640,8 +2027,7 @@
   <span class="md-ellipsis">
     
   
-    REST API
-  
+  REST API
 
     
   </span>
@@ -1668,8 +2054,7 @@
   <span class="md-ellipsis">
     
   
-    Webhook Listener
-  
+  Webhook Listener
 
     
   </span>
@@ -1704,8 +2089,7 @@
   <span class="md-ellipsis">
     
   
-    Known Limitations
-  
+  Known Limitations
 
     
   </span>
@@ -1732,8 +2116,7 @@
   <span class="md-ellipsis">
     
   
-    Contributing
-  
+  Contributing
 
     
   </span>
@@ -1760,8 +2143,7 @@
   <span class="md-ellipsis">
     
   
-    Documentation
-  
+  Documentation
 
     
   </span>
@@ -1788,8 +2170,7 @@
   <span class="md-ellipsis">
     
   
-    Security Policy
-  
+  Security Policy
 
     
   </span>
@@ -1816,8 +2197,7 @@
   <span class="md-ellipsis">
     
   
-    License
-  
+  License
 
     
   </span>
@@ -1851,8 +2231,7 @@
   <span class="md-ellipsis">
     
   
-    Releases
-  
+  Releases
 
     
   </span>
@@ -1878,8 +2257,7 @@
   <span class="md-ellipsis">
     
   
-    Status
-  
+  Status
 
     
   </span>
@@ -1932,11 +2310,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#how-doco-cd-detects-and-decrypts-encrypted-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How doco-cd detects and decrypts encrypted files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#supported-file-formats" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Supported file formats
-      
+      </span>
     </span>
   </a>
   
@@ -1945,9 +2334,9 @@
         <li class="md-nav__item">
   <a href="#usage-with-sops-and-age" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Usage with SOPS and age
-      
+      </span>
     </span>
   </a>
   
@@ -1956,9 +2345,9 @@
         <li class="md-nav__item">
   <a href="#example-setup-with-sops-and-age" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Example setup with SOPS and age
-      
+      </span>
     </span>
   </a>
   
@@ -1968,9 +2357,9 @@
           <li class="md-nav__item">
   <a href="#doco-cd-configuration" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Doco-CD configuration
-      
+      </span>
     </span>
   </a>
   
@@ -1979,9 +2368,9 @@
           <li class="md-nav__item">
   <a href="#app-configuration-with-sops-encrypted-values" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         App configuration with SOPS-encrypted values
-      
+      </span>
     </span>
   </a>
   
@@ -1990,9 +2379,9 @@
           <li class="md-nav__item">
   <a href="#deployment-with-a-sops-encrypted-file" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Deployment with a SOPS-encrypted file
-      
+      </span>
     </span>
   </a>
   
@@ -2030,6 +2419,7 @@
     <li class="md-path__item">
       <a href="../.." class="md-path__link">
         
+  
   <span class="md-ellipsis">
     Home
   </span>
@@ -2045,9 +2435,33 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
       <li class="md-path__item">
-        <a href="../Swarm-Mode/" class="md-path__link">
+        <a href="././" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     Advanced
   </span>
@@ -2084,19 +2498,57 @@
 
 <h1 id="encryption-with-sops">Encryption with SOPS<a class="headerlink" href="#encryption-with-sops" title="Permanent link">&para;</a></h1>
 <p>Doco-CD supports the encryption of sensitive data in your doco-cd app config and deployment files with <a href="https://getsops.io/">SOPS</a>.</p>
+<h2 id="how-doco-cd-detects-and-decrypts-encrypted-files">How doco-cd detects and decrypts encrypted files<a class="headerlink" href="#how-doco-cd-detects-and-decrypts-encrypted-files" title="Permanent link">&para;</a></h2>
+<p>When a deployment is triggered, doco-cd checks the following files for SOPS encryption and decrypts them in place if needed:</p>
+<ul>
+<li>Compose files and env files used for variable interpolation (configured via <code>compose_files</code> and <code>env_files</code> in the <a data-preview="" href="../../Deploy-Settings/">deployment configuration <code>.doco-cd.y(a)ml</code></a>)</li>
+<li>All file references inside the compose project: <code>configs</code>, <code>secrets</code>, <code>env_file</code>, bind-mounted volumes, and build files (<code>dockerfile</code>, <code>build.secrets</code>)</li>
+</ul>
+<p>For bind-mounted directories, all files inside are scanned recursively. Files and directories matched by <code>.gitignore</code> are skipped. The following directories are always excluded: <code>.git</code>, <code>.github</code>, <code>.vscode</code>, <code>.idea</code>, and <code>node_modules</code>.</p>
+<p>Detection is content-based: a file is treated as SOPS-encrypted if its content contains both <code>sops</code> and <code>ENC[</code>. No special file naming convention is required.</p>
+<p>The format used for decryption is determined by file extension:</p>
 <h2 id="supported-file-formats">Supported file formats<a class="headerlink" href="#supported-file-formats" title="Permanent link">&para;</a></h2>
 <p>SOPS supports files in the following formats:</p>
-<ul>
-<li>YAML files with the <code>.yaml</code> or <code>.yml</code> extension</li>
-<li>JSON files with the <code>.json</code> extension</li>
-<li>Dotenv files with the <code>.env</code> extension</li>
-<li>Ini files with the <code>.ini</code> extension</li>
-<li>Binary/text files (default format)</li>
-</ul>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Required file extension</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YAML</td>
+<td><code>.yaml</code> or <code>.yml</code></td>
+<td><code>example.yaml</code></td>
+</tr>
+<tr>
+<td>JSON</td>
+<td><code>.json</code></td>
+<td><code>example.json</code></td>
+</tr>
+<tr>
+<td>Dotenv</td>
+<td><code>.env</code></td>
+<td><code>example.env</code></td>
+</tr>
+<tr>
+<td>INI</td>
+<td><code>.ini</code></td>
+<td><code>example.ini</code></td>
+</tr>
+<tr>
+<td>Binary/Text</td>
+<td><em>any other or none</em></br><strong>Fallback/Default format</strong></td>
+<td><code>example.txt</code></br><code>example</code> (no extension)</td>
+</tr>
+</tbody>
+</table>
+<p>Getting the extension wrong won't prevent detection, but it will cause decryption to fail, so make sure encrypted files have the correct extension for their format.</p>
 <h2 id="usage-with-sops-and-age">Usage with SOPS and age<a class="headerlink" href="#usage-with-sops-and-age" title="Permanent link">&para;</a></h2>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>I recommend to use <a href="https://getsops.io/docs/#encrypting-using-age">SOPS with age</a> for encrypting your deployment files.</p>
+<div class="admonition tip">
+<p class="admonition-title">I recommend to use <a href="https://getsops.io/docs/#encrypting-using-age">SOPS with age</a> for encrypting your deployment files.</p>
 </div>
 <p>For this, you need to </p>
 <ol>
@@ -2154,7 +2606,7 @@ See <a href="https://getsops.io/docs/#encrypting-only-parts-of-a-file">Encryptin
 <div class="language-yaml highlight"><span class="filename">docker-compose.yml</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">services</span><span class="p">:</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">app</span><span class="p">:</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="hll"><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
-</span></span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="hll"><span class="w">      </span><span class="nt">SOPS_AGE_KEY_FILE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/secrets/sops_age_key</span><span class="w"> </span><span class="c1"># docker secrets are always mounted to /run/secrets/ if no target is specified</span>
+</span></span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="hll"><span class="w">      </span><span class="nt">SOPS_AGE_KEY_FILE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/secrets/sops_age_key</span><span class="w"> </span><span class="c1"># (1)!</span>
 </span></span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="hll"><span class="w">    </span><span class="nt">secrets</span><span class="p">:</span>
 </span></span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="hll"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sops_age_key</span>
 </span></span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
@@ -2162,11 +2614,16 @@ See <a href="https://getsops.io/docs/#encrypting-only-parts-of-a-file">Encryptin
 </span></span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="hll"><span class="w">  </span><span class="nt">sops_age_key</span><span class="p">:</span>
 </span></span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="hll"><span class="w">    </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sops_age_key.txt</span>
 </span></span></code></pre></div>
+<ol>
+<li>Docker <a href="https://docs.docker.com/reference/compose-file/services/#secrets">Secrets</a> are always mounted in the <code>/run/secrets/</code> directory if no target is specified</li>
+</ol>
 <h3 id="app-configuration-with-sops-encrypted-values">App configuration with SOPS-encrypted values<a class="headerlink" href="#app-configuration-with-sops-encrypted-values" title="Permanent link">&para;</a></h3>
 <p>To use encrypted values in the doco-cd app configuration, store secrets in encrypted text files and reference them with
 <code>*_FILE</code> environment variables (for example, <code>GIT_ACCESS_TOKEN_FILE</code>).
 Each variable should point to the encrypted file path inside the container.</p>
-<p>For example, to use an encrypted Git access token, create a text file with the token and encrypt it with SOPS:
+<div class="admonition example">
+<p class="admonition-title">Encrypted Git access token</p>
+<p>To use an encrypted Git access token, create a text file with the token and encrypt it with SOPS:
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">printf</span><span class="w"> </span><span class="s2">&quot;my-git-access-token&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>git-access-token.txt
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sops<span class="w"> </span>encrypt<span class="w"> </span>--age<span class="w"> </span>age1g3lcl...<span class="w"> </span>git-access-token.txt<span class="w"> </span>&gt;<span class="w"> </span>git-access-token.enc.txt
 </span></code></pre></div></p>
@@ -2182,6 +2639,7 @@ Each variable should point to the encrypted file path inside the container.</p>
 </span></span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="hll"><span class="w">  </span><span class="nt">git_access_token</span><span class="p">:</span>
 </span></span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="hll"><span class="w">    </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">git-access-token.enc.txt</span>
 </span></span></code></pre></div>
+</div>
 <h3 id="deployment-with-a-sops-encrypted-file">Deployment with a SOPS-encrypted file<a class="headerlink" href="#deployment-with-a-sops-encrypted-file" title="Permanent link">&para;</a></h3>
 <p>First, I use my age public key from the previously generated key pair to encrypt my <code>secrets.env</code> file:</p>
 <div class="language-text highlight"><span class="filename">secrets.env</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>DB_PASSWORD=some-secret-password
@@ -2190,10 +2648,9 @@ Each variable should point to the encrypted file path inside the container.</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sops<span class="w"> </span>encrypt<span class="w"> </span>--age<span class="w"> </span>age1g3lcl...<span class="w"> </span>secrets.env<span class="w"> </span>&gt;<span class="w"> </span>secrets.enc.env
 </span></code></pre></div>
 <div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>You can later edit the encrypted file in-place with 
+<p class="admonition-title">You can later edit the encrypted file in-place with</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sops<span class="w"> </span>edit<span class="w"> </span>secrets.enc.env
-</span></code></pre></div></p>
+</span></code></pre></div>
 </div>
 <p>Then, I set the encrypted file in my <code>docker-compose.yml</code> file:</p>
 <div class="language-yaml highlight"><span class="filename">docker-compose.yml</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">services</span><span class="p">:</span>
@@ -2277,7 +2734,7 @@ and deploy the container with the environment variables in it.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../Private-Container-Registries/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Private Container Registries">
+          <a href="../../Poll-Settings/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Poll Settings">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -2287,7 +2744,7 @@ and deploy the container with the environment variables in it.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Private Container Registries
+                Poll Settings
               </div>
             </div>
           </a>
@@ -2364,10 +2821,10 @@ and deploy the container with the environment variables in it.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.action.view","content.code.select","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.path","navigation.tabs","navigation.tabs.sticky","navigation.top","toc.follow","search.highlight","search.suggest","search.share"],"search":"../../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.action.view","content.code.select","content.code.copy","content.code.annotate","content.footnote.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.path","navigation.tabs","navigation.tabs.sticky","navigation.top","toc.follow","search.highlight","search.suggest","search.share"],"search":"../../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.9f55f5b1.min.js"></script>
+      <script src="../../assets/javascripts/bundle.6e5f0216.min.js"></script>
       
         <script src="https://unpkg.com/tablesort@5.7.1/dist/tablesort.min.js"></script>
       
